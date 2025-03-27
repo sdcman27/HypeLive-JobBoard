@@ -130,8 +130,8 @@ export default function TalentGrid() {
             {gridView ?
                 <div className={`grid ${gridView ? 'lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6' : 'flex flex-col gap-4'}`}>
                     {talents.map((talent, index) => (
-                        <Link href={`/dashboard/talent-search/profile-details/1`}>
-                            <UserCardUi key={index} imageUrl={talent.image} alt={talent.name} userName={talent.name} role={talent.role} />
+                        <Link href={`/dashboard/talent-search/profile-details/1`} key={index}>
+                            <UserCardUi imageUrl={talent.image} alt={talent.name} userName={talent.name} role={talent.role} />
                         </Link>
                     ))}
                 </div>
