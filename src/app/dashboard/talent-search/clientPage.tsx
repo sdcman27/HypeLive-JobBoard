@@ -117,7 +117,7 @@ export default function TalentGrid() {
                 <div className="flex gap-2 bg-light w-fit rounded-full p-1">
                     <button
                         className={`px-4 py-2 rounded-full text-sm cursor-pointer ${gridView ? 'bg-theme font-semibold' : 'bg-transparent text-black'}`}
-                        onClick={() => { setGridView(true), setAdvanceFilter(false) }}>
+                        onClick={() => ( setGridView(true), setAdvanceFilter(false) )}>
                         Grid View
                     </button>
                     <button
