@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import { Nunito_Sans } from "next/font/google";
+import QueryProvider from "../QueryProvider";
+import { Header } from "@/components/header/header";
+import Sidebar from "@/components/sidebar/sidebar";
+
+export const metadata: Metadata = {
+  title: "Talent Hub",
+  description: "app",
+};
+
+const nunito_Sans = Nunito_Sans({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+
+
+export default async function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+
+  return (
+    <main className={`${nunito_Sans.className} flex min-h-screen`}>
+
+      <header className="fixed top-0 left-0 right-0 z-40 w-full">
+        <Header />
+      </header>
+      <aside
+        className="
+            fixed 
+            top-16 
+            mt-2
+            bottom-0 
+            left-0  bg-black
+            w-18  
+            md:w-60 
+            shadow-md 
+            transition-transform 
+            duration-300 
+            z-30    
+          "
+      >
+        <Sidebar />
+      </aside>
+
+      <main
+        className="
+            flex-grow 
+            ml-20
+            mr-10
+            md:ml-64 
+            w-full 
+            md:w-[calc(100%-16rem)]  
+            transition-all 
+            duration-300
+            mt-20
+            p-4
+          "
+      >
+        <QueryProvider>
+        {children}
+        </QueryProvider>
+      </main>
+    </main>
+  );
+}

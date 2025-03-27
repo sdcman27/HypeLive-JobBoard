@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+:root {
+  --white: #ffffff;
+  --black: #000000;
+  --primary:#cfb05e;
+  --primary-400:#FDE7B7;
+  --secondary:#767676;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.border-primary {
+  border: 1px solid transparent;
+  border-radius: 9999px; /* Fully rounded corners */
+  background-image: linear-gradient(black, black), 
+                    linear-gradient(90deg, #746430, #CFBC8D, #766532);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+.bg-primary{
+  background-color: var(--primary);
+}
+.bg-theme{
+  background: linear-gradient(90deg, #746430, #CFBC8D, #766532);
+  color: var(--black);
+}
+.bg-light{
+  background: var(--primary-400);
+}
+.text-secondary{
+  color: var(--secondary);
+}
+input[type="number"]::-webkit-inner-spin-button{
+  appearance: none;
+}
