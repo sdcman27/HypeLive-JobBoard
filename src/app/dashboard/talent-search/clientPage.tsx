@@ -1,5 +1,6 @@
 "use client"
 import CustomInput from "@/components/custom-input/custom-input";
+import SelectDropdown from "@/components/select-dropdown/select-dropdown";
 import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import UserListUi from "@/components/user-list-ui/userList-ui";
 import { Search, X } from "lucide-react";
@@ -36,11 +37,10 @@ export default function TalentGrid() {
                     />
                     <Search className="absolute left-3 top-3 text-gray-400" />
                 </div>
-                <div className="w-[195px] border border-primary !rounded-md">
-                    <select name="category" id="category" className="w-full h-full focus:outline-none py-2 px-2 cursor-pointer">
-                        <option value="category">Category</option>
-                    </select>
-                </div>
+                
+                    <SelectDropdown options={categoryCollection} name="category" id="category" />
+                   
+              
                 <button className="bg-theme px-4 py-2 rounded-lg cursor-pointer" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
             </div>
             {/* advance filter */}
@@ -156,3 +156,22 @@ const usersList = Array(8).fill({
     location: "Miami, Florida",
     image: "/png/jason.png", // Change this to your actual image path
 });
+const categoryCollection = [
+    {
+        key:"1",
+        value:"category",
+        label:"Category"
+    },
+    {
+        key:"2",
+
+        value:"a",
+        label:"A"
+    },
+    {
+        key:"3",
+
+        value:"b",
+        label:"B"
+    },
+]
