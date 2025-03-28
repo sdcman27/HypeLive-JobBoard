@@ -3,10 +3,22 @@ import React from "react";
 import { routes } from "./routes";
 import SidebarItem from "./Sidebaritems";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 
 const Sidebar = () => {
-  const pathname = usePathname();
+  const [activeRoute, setActiveRoute] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    const storedRoute = sessionStorage.getItem("activeRoute");
+    if (storedRoute) {
+      setActiveRoute(storedRoute);
+    }
+  }, [activeRoute]);
+
+  const setSidebar = (link:string)=>{
+    sessionStorage.setItem("activeRoute", link);
+    setActiveRoute(link);
+    
+  }
   return (
     <nav className="h-full text-white border-r border-[#515151] flex flex-col w-full justify-between pt-8 pb-12">
       <div className="flex flex-col ">
@@ -17,7 +29,8 @@ const Sidebar = () => {
             label={route.label}
             href={route.href}
             target={route.label === "Support" ? "_self" : "_self"}
-            isActive={pathname === route.href}
+            isActive={activeRoute === route.href}
+            onClick={()=>setSidebar(route.href)}
           />
         ))}
       </div>

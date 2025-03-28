@@ -6,7 +6,8 @@ interface SidebarItemProps {
   label: string;
   href: string;
   target:string;
-  isActive: boolean
+  isActive: boolean;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>
 }
 
 const SidebarItem: React.FC<SidebarItemProps> = ({
@@ -14,14 +15,17 @@ const SidebarItem: React.FC<SidebarItemProps> = ({
   label,
   href,
   target,
-  isActive
+  isActive,
+  onClick
 }) => {
   const Icon = icon;
+ 
   return (
     <Link
       href={href}
       className={`flex items-center p-3 hover:bg-gray-700 transition-colors ${isActive ? "bg-primary text-black":""}`}
       target={target}
+    onClick={onClick}
     >
       <span className="md:hidden">
         {/* <Image src={Icon.src} height={36} width={36} className="w-6 h-6 text-[#8C734A] " alt={label} /> */}
