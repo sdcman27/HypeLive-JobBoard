@@ -1,5 +1,4 @@
 import AuditionsList from "@/components/auditions-list/auditions-list";
-import Image from "next/image";
 
 export default async function PendingAuditions() {
   return (

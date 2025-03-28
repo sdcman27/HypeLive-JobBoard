@@ -15,9 +15,8 @@ interface Audition {
     auditions: Audition[];
     pendingAuditions?: boolean;
     pastAuditions?: boolean;
-    onClick?: React.MouseEventHandler<HTMLButtonElement>
   }
-const AuditionsList:React.FC<AuditionsListProps> = ({auditions,pendingAuditions,pastAuditions,onClick})=>{
+const AuditionsList:React.FC<AuditionsListProps> = ({auditions,pendingAuditions,pastAuditions})=>{
     return(
         <>
         {auditions.map((audition) => (
