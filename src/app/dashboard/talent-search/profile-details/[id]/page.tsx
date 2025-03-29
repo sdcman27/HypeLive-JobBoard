@@ -34,7 +34,7 @@ export default async function ProfileDetails() {
                 </div>
             </div>
             <div className="my-8">
-                <CustomTextArea readOnly value={"Creator Bio"} />
+                <CustomTextArea rows={4} readOnly value={"Creator Bio"} />
             </div>
             <div className="my-8">
                 <Image src="/jpg/player.jpg" alt="player" width={1050} height={1050} priority className="w-full" />

@@ -38,7 +38,7 @@ export default function TalentGrid() {
                     <Search className="absolute left-3 top-3 text-gray-400" />
                 </div>
                 
-                    <SelectDropdown options={categoryCollection} name="category" id="category" />
+                    <SelectDropdown options={categoryCollection} name="category" id="category" className="!w-[195px]" />
                    
               
                 <button className="bg-theme px-4 py-2 rounded-lg cursor-pointer" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>

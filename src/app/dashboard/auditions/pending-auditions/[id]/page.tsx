@@ -25,7 +25,7 @@ export default async function StartAuditions() {
                         <SelectDropdown className="!h-[52px]" options={hiringCollection} name="hiring" id="hiring" />
 
                     </div>
-                    <CustomTextArea placeholder={"Notes......."} />
+                    <CustomTextArea rows={4} placeholder={"Notes......."} />
                     <div className="text-right">
                     <button className="bg-theme rounded-lg cursor-pointer w-28 h-8">Save</button>
                     </div>

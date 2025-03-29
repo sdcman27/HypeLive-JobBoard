@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default async function Auditions() {
     return (
-        <div className="flex justify-center items-center min-h-full gap-8 bg-black">
+        <div className="flex justify-center flex-wrap sm:mt-12 mt-6 items-center gap-8 bg-black">
             {cards.map((card, index) => (
                 <Link href={card.path} key={index} className="bg-gray-900 text-white w-64 h-32 rounded-lg flex items-center justify-center shadow-lg">
                     <p className="text-center text-lg font-medium">{card.title}</p>

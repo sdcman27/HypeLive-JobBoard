@@ -23,9 +23,9 @@ const CustomTextArea: React.FC<TextAreaProps> = ({ error, icon, alt, ...props })
         )}
 
         <textarea
-          className={`w-full px-3 py-2 border border-primary h-[120px] !rounded-lg focus:outline-none resize-none
+          className={`w-full px-3 py-2 border border-primary !rounded-lg focus:outline-none resize-none
             ${error ? "border-red-500 focus:ring-red-300" : ""}
-            ${icon ? "pl-9" : ""}`}
+            ${icon ? "pl-9" : ""}`}            
           {...props}
         />
       </div>

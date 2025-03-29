@@ -28,6 +28,10 @@ body {
   background: linear-gradient(90deg, #746430, #CFBC8D, #766532);
   color: var(--black);
 }
+.hover-bg-theme:hover{
+  background: linear-gradient(90deg, #746430, #CFBC8D, #766532);
+  color: var(--black); ;
+}
 .bg-light{
   background: var(--primary-400);
 }

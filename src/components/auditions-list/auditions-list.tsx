@@ -58,7 +58,7 @@ const AuditionsList:React.FC<AuditionsListProps> = ({auditions,pendingAuditions,
                 </Link>
             }
             {pastAuditions &&
-                 <Link href={""} className="ml-6 px-2 w-28 py-1 bg-theme text-white rounded-full cursor-pointer shadow-md hover:scale-105 transition">
+                 <Link href={`/dashboard/auditions/past-auditions/${audition.id}`} className="ml-6 text-center px-2 w-28 py-1 bg-theme text-white rounded-full cursor-pointer shadow-md hover:scale-105 transition">
                  View
                  </Link>
             }

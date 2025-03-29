@@ -9,10 +9,11 @@ interface userProp{
     gender: string,
     category: string,
     age: number,
-    location: string
+    location: string,
+    campaignName?:string
 }
 
-const UserListUi : React.FC<userProp> = ({imageUrl,alt,userName,email,gender,category,age,location})=>{
+const UserListUi : React.FC<userProp> = ({imageUrl,alt,userName,email,gender,category,age,location,campaignName})=>{
     return(
         <div       
         className="flex gap-4 items-center justify-between bg-white shadow-md rounded-xl px-4 py-4 space-x-4"
@@ -32,7 +33,7 @@ const UserListUi : React.FC<userProp> = ({imageUrl,alt,userName,email,gender,cat
             </div>
         </div>
 
-        <div className="flex-1 grid grid-cols-[0.8fr_1.5fr_1fr_1fr_0.2fr] gap-4 text-gray-600 text-sm">
+        <div className={`flex-1 grid ${campaignName? "grid-cols-[0.8fr_1.5fr_1fr_1fr_1fr_0.2fr]":"grid-cols-[0.8fr_1.5fr_1fr_1fr_0.2fr]"} gap-4 text-gray-600 text-sm`}>
             <p>
                 <span className="font-semibold block">Gender:</span> {gender}
             </p>
@@ -45,6 +46,12 @@ const UserListUi : React.FC<userProp> = ({imageUrl,alt,userName,email,gender,cat
             <p>
                 <span className="font-semibold block">Location:</span> {location}
             </p>
+            {campaignName &&
+            <p>
+                <span className="font-semibold block">Campaign Name:</span> {campaignName}
+            </p>
+            
+            }
         </div>
 
         <button className="text-gray-500 hover:text-gray-700 mr-4 bg-[#F4F9FD] rounded-lg cursor-pointer px-3 py-1">
