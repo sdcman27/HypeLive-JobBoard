@@ -1,4 +1,4 @@
-export default async function Settings(){
+export default function Settings(){
     return(
     <div className="text-lg">
         <p>Account Info</p>

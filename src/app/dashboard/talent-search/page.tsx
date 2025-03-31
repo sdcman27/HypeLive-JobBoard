@@ -1,6 +1,6 @@
 import TalentGrid from "./clientPage";
 
-export default async function Users(){
+export default function Users(){
     return(
         <section>
             <TalentGrid />

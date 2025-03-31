@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-export default async function Auditions() {
+export default function Auditions() {
     return (
         <div className="flex justify-center flex-wrap sm:mt-12 mt-6 items-center gap-8 bg-black">
             {cards.map((card, index) => (
