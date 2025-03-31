@@ -12,7 +12,7 @@ export default function ViewAuditions(){
                 <UserCardUi profile imageUrl="/png/jason.png" userName="Jason Price" role="Dance (Hip Hop)" alt="Dance (Hip Hop)" />
                 <div className="flex gap-6 justify-center mt-4">
                     <TwitterIcon />
-                    <InstagramIcon />
+                    <InstagramIcon />   
                     <LinkedInIcon />
                     <SpotifyIcon />
                 </div>
