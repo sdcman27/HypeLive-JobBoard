@@ -1,7 +1,7 @@
 import HiresListClient from "./clientPage";
 
 
-export default async function HiresList(){
+export default function HiresList(){
     
       return(
        <div>

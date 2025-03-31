@@ -5,7 +5,7 @@ import SelectDropdown from "@/components/select-dropdown/select-dropdown";
 import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import Image from "next/image";
 
-export default async function StartAuditions() {
+export default function StartAuditions() {
     return (
         <div className="sm:py-6 max-w-[1550px]">
             <div className="grid lg:grid-cols-[1fr_2.4fr] gap-12">

@@ -1,4 +1,4 @@
-export default async function CreateAuditions(){
+export default function CreateAuditions(){
     return(
         <div className="flex justify-center items-center min-h-full bg-black">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

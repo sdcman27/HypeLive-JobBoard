@@ -1,6 +1,6 @@
 import AuditionsList from "@/components/auditions-list/auditions-list";
 
-export default async function PendingAuditions() {
+export default function PendingAuditions() {
   return (
     <section>
       <div className="min-h-full w-full max-w-6xl mx-auto bg-black flex flex-col items-center py-10 px-6">

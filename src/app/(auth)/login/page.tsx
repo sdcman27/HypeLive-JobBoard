@@ -1,4 +1,4 @@
-export default async function Login(){
+export default function Login(){
     return(
         <div>login</div>
     )
