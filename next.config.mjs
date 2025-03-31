@@ -1,5 +1,5 @@
 /** @type {import('next').NextConfig} */
-// import { setupDevPlatform } from "@cloudflare/next-on-pages/next-dev";
+import { setupDevPlatform } from "@cloudflare/next-on-pages/next-dev";
 
 const nextConfig = {
   reactStrictMode: false, // Disable React Strict Mode
@@ -8,8 +8,8 @@ const nextConfig = {
   },
 };
 
-// if (process.env.NODE_ENV === "development") {
-//   await setupDevPlatform();
-// }
+if (process.env.NODE_ENV === "development") {
+  await setupDevPlatform();
+}
 
 export default nextConfig;
