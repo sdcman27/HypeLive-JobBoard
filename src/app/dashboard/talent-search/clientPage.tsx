@@ -147,15 +147,48 @@ export default function TalentGrid() {
         </div>
     );
 }
-const usersList = Array(8).fill({
-    name: "Evan Yates",
-    email: "evanyates@gmail.com",
-    gender: "Male",
-    category: "Dance (Hip Hop)",
-    age: 25,
-    location: "Miami, Florida",
-    image: "/png/jason.png", // Change this to your actual image path
-});
+const usersList = [
+    {
+        name: "Evan Yates",
+        email: "evanyates@gmail.com",
+        gender: "Male",
+        category: "Dance (Hip Hop)",
+        age: 25,
+        location: "Miami, Florida",
+        campaignName:"T-Mobile",
+        image: "/png/jason.png", // Change this to your actual image path
+    },
+    {
+        name: "Evan Yates",
+        email: "evanyates@gmail.com",
+        gender: "Male",
+        category: "Dance (Hip Hop)",
+        age: 25,
+        location: "Miami, Florida",
+        campaignName:"T-Mobile",
+        image: "/png/jason.png", // Change this to your actual image path
+    },
+    {
+        name: "Evan Yates",
+        email: "evanyates@gmail.com",
+        gender: "Male",
+        category: "Dance (Hip Hop)",
+        age: 25,
+        location: "Miami, Florida",
+        campaignName:"T-Mobile",
+        image: "/png/jason.png", // Change this to your actual image path
+    },
+    {
+        name: "Evan Yates",
+        email: "evanyates@gmail.com",
+        gender: "Male",
+        category: "Dance (Hip Hop)",
+        age: 25,
+        location: "Miami, Florida",
+        campaignName:"T-Mobile",
+        image: "/png/jason.png", // Change this to your actual image path
+    },
+]
 const categoryCollection = [
     {
         key:"1",
