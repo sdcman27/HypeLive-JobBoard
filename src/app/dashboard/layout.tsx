@@ -3,6 +3,9 @@ import { Nunito_Sans } from "next/font/google";
 import QueryProvider from "../QueryProvider";
 import { Header } from "@/components/header/header";
 import Sidebar from "@/components/sidebar/sidebar";
+import { createClient } from "../server";
+import { isSuperAdmin } from "@/lib/actions/userActions";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
   title: "Talent Hub",
@@ -16,17 +19,29 @@ const nunito_Sans = Nunito_Sans({
 
 
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const supabase =await createClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  await isSuperAdmin()
+
+  if (!user) {
+    return redirect("/");
+  }
 
   return (
     <main className={`${nunito_Sans.className} flex min-h-screen`}>
 
       <header className="fixed top-0 left-0 right-0 z-40 w-full">
         <Header />
+        
       </header>
       <aside
         className="

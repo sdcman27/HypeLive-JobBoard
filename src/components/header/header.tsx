@@ -1,5 +1,6 @@
 import { Mic, Search } from "lucide-react";
 import Image from "next/image"
+import ProfileComponent from "../profile";
 
 export const Header = ()=>{
     return(
@@ -12,7 +13,10 @@ export const Header = ()=>{
                 <input type="search" placeholder="Search" className="focus-visible:outline-none focus:border-0 px-2" />
                 <Mic size={30} className="px-1 py-2 border-l border-primary !rounded-none !border-r-0 !border-t-0 !border-b-0" />
             </div>
-            <div></div>
+            <div>
+          <ProfileComponent />
+
+            </div>
         </div>
     )
 }
