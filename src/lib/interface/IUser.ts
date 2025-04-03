@@ -80,33 +80,3 @@ export interface IUserSearch extends IUser {
   following_count: string,
   post_count: string
 };
-export interface ICreatorMetric{
-  timeframe: string;
-    totalFollowers: number;
-    totalComments: number;
-    totalLikes: number;
-    totalCoinsReceived: number;
-    totalHoursStreamed: number;
-    followersCurrent: number;
-    commentsCurrent: number;
-    likesCurrent: number;
-    coinsCurrent: number;
-    hoursCurrent: number;
-    percentageFollowersChange: number;
-    percentageCommentsChange: number;
-    percentageLikesChange: number;
-    percentageCoinsReceivedChange: number;
-    percentageHoursStreamedChange: number;
-}
-export interface IStream{ 
-    message: string;
-    error: string;
-    statusCode: number; 
-  
-}
-export interface IUserStatusResponse{  
-    error?: string; 
-    message?: string;
-    status?: "active" | "suspended" | "deleted";
-    suspensionDuration?: number;  
-}
