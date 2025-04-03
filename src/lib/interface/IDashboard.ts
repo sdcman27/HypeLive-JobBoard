@@ -13,11 +13,3 @@ interface ISalesDetails {
     totalRevenue: number;
     salesByPack: ISalesByPack[];
 }
-
-interface IReport {
-    totalUsers: number;
-    totalDownloads: number;
-    coinPurchases: ICoinPurchases;
-    totalStreamHours: number;
-    salesDetails: ISalesDetails;
-}
