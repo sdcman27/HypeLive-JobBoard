@@ -26,8 +26,8 @@ export default function TalentGrid() {
     const [gender, setGender] = useState("");
     const [followers, setFollowers] = useState("");
 
-    const [viewType, setViewType] = useState("grid");
-    const { data, isLoading, isError } = useTalentHubUsersList(viewType);
+    const [viewType, _] = useState("grid");
+    const { data } = useTalentHubUsersList(viewType);
     console.log(data,"data")
 
 

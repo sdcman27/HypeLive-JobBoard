@@ -1,6 +1,5 @@
 "use client"
 import Image from "next/image";
-import Link from "next/link";
 import React, { Suspense } from "react";
 import { signInAction } from "./actions";
 import { useSearchParams } from "next/navigation";
