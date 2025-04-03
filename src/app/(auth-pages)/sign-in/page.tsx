@@ -1,9 +1,6 @@
 'use client';
 
-import { Suspense, useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import { signInAction } from '@/app/actions';
-import Image from 'next/image';
+import { Suspense} from 'react';
 
 export default function Login() {
   return (
