@@ -3,6 +3,7 @@ import CustomInput from "@/components/custom-input/custom-input";
 import SelectDropdown from "@/components/select-dropdown/select-dropdown";
 import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import UserListUi from "@/components/user-list-ui/userList-ui";
+import { useTalentHubUsersList } from "@/lib/hooks/useTalentSearch";
 import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -24,6 +25,11 @@ export default function TalentGrid() {
     const [location, setLocation] = useState("");
     const [gender, setGender] = useState("");
     const [followers, setFollowers] = useState("");
+
+    const [viewType, setViewType] = useState("grid");
+    const { data, isLoading, isError } = useTalentHubUsersList(viewType);
+    console.log(data,"data")
+
 
     return (
         <div className="bg-black min-h-screen text-white p-6">

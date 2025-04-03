@@ -2,7 +2,7 @@ import axios from 'axios';
 import { createClient } from '@/app/server';
 
 export const axiosInstance = axios.create({
-  baseURL: 'https://api.joinhype.live',
+  baseURL:  'https://api.joinhype.live',
   headers: {
     'Content-Type': 'application/json'
   }
