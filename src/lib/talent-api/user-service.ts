@@ -28,8 +28,8 @@ class UserServiceClass extends WithAuth {
 
 
     public async logoutUser() {
-        const URL = `${this.BASE_URL}/me`;
-        const response = await this.logout();
+         `${this.BASE_URL}/me`;
+         await this.logout();
         return
     }
 

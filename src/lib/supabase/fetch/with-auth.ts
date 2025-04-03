@@ -1,7 +1,7 @@
 import { createClient } from "@/app/server";
 
 export class WithAuth {
-    protected async fetch(url: string, config?: any) {
+    protected async fetch(url: string, config?: RequestInit) {
         const supabase = await createClient();
         const { data: { session } } = await supabase.auth.getSession();
         const access_token = session?.access_token;

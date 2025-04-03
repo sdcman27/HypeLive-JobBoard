@@ -31,7 +31,7 @@ function LoginPage() {
       setFormData(updatedFormData); // Update state
       //console.log("FormData", updatedFormData);
     }
-    
+
   };
 
   const handleLogin = async (e: React.FormEvent) => {
@@ -41,11 +41,15 @@ function LoginPage() {
 
     try {
 
-       await signInAction(formData);
+      await signInAction(formData);
 
-    } catch (err:any) {
-//console.log("Error",err)      
-    } finally {
+    } catch (err: unknown) {
+      if (err instanceof Error) {
+        console.log("Error:", err.message);
+      } else {
+        console.log("Unexpected error:", err);
+      }
+    }  finally {
       setLoading(false);
     }
   };

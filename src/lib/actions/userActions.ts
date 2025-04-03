@@ -14,8 +14,17 @@ export const isSuperAdmin = async (): Promise<
     try {
         const user = await UserService.isSuperAdmin();
         return user
-    } catch (error: any) {
-        return { error: error.response?.data?.message || "You are not superadmin" };
+    } catch (error: unknown) {
+        let errorMessage = "You are not superadmin"; 
+        if (error instanceof Error) {
+            errorMessage = error.message || errorMessage;
+        }
+
+        if (typeof error === "object" && error !== null && "response" in error) {
+            const axiosError = error as { response?: { data?: { message?: string } } };
+            errorMessage = axiosError.response?.data?.message || errorMessage;
+        }
+        return { error: errorMessage };
     }
 };
 
@@ -23,7 +32,10 @@ export const loggOut = async (): Promise<ServerActionResponse<null>> => {
     try {
         await UserService.logoutUser();
         return null
-    } catch (error: any) {
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { error: error.message || "Logout failed" };
+        }
         return { error: "Logout failed" };
     }
 };
@@ -34,7 +46,10 @@ export const getLoggedInUsers = async (): Promise<
     try {
         const user = await UserService.getLoggedInUsers();
         return user
-    } catch (error: any) {
+    } catch (error: unknown) {
+        if (error instanceof Error) {
+            return { error: error.message || "Failed to fetch logged-in user" };
+        }
         return { error: "Failed to fetch logged-in user" };
     }
 };

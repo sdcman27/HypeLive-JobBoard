@@ -22,7 +22,7 @@ export async function createClient() {
             console.error("Failed to set cookie:", error);
           }
         },
-        remove(name, options) {
+        remove(name) {
           try {
             cookieStore.delete(name);
           } catch (error) {
