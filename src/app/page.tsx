@@ -42,16 +42,19 @@ function LoginPage() {
     setError(null);
 
     try {
-
       await signInAction(formData);
-
     } catch (err: unknown) {
       if (err instanceof Error) {
+        // Ignore NEXT_REDIRECT error
+        if (err.message === "NEXT_REDIRECT") return;
+    
         console.log("Error:", err.message);
+        setError(err.message);
       } else {
         console.log("Unexpected error:", err);
+        setError("Unexpected error occurred.");
       }
-    }  finally {
+    } finally {
       setLoading(false);
     }
   };
