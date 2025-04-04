@@ -20,7 +20,7 @@ export default function TalentGrid() {
     const [followers, setFollowers] = useState("");
 
     const viewKey = gridView ? "grid" : "list";
-    const { data, isLoading, isError } = useTalentHubUsersList(viewKey);
+    const { data } = useTalentHubUsersList(viewKey);
     console.log(data,"data")
 
 
