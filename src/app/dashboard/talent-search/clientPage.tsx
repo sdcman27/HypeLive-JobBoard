@@ -1,21 +1,14 @@
 "use client"
 import CustomInput from "@/components/custom-input/custom-input";
 import SelectDropdown from "@/components/select-dropdown/select-dropdown";
+import TableListSkeleton from "@/components/skeleton/table-list/table-list";
+import UserCardSkeleton from "@/components/skeleton/user-card/user-card";
 import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import UserListUi from "@/components/user-list-ui/userList-ui";
 import { useTalentHubUsersList } from "@/lib/hooks/useTalentSearch";
 import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-
-const talents = [
-    { name: "Jason Price", role: "Dance (Hip Hop)", image: "/png/jason.png" },
-    { name: "Duane Dean", role: "Dance (Hip Hop)", image: "/png/duane.png" },
-    { name: "Jonathan Barker", role: "Dance (Hip Hop)", image: "/png/jonathan.png" },
-    { name: "Rosie Glover", role: "Dance (Hip Hop)", image: "/png/rosie.png" },
-    { name: "Patrick Greer", role: "Dance (Group)", image: "/png/patrick.png" },
-    { name: "Darrell Ortega", role: "Dance (Hip Hop)", image: "/png/darrel.png" },
-];
 
 export default function TalentGrid() {
     const [gridView, setGridView] = useState(true);
@@ -26,8 +19,8 @@ export default function TalentGrid() {
     const [gender, setGender] = useState("");
     const [followers, setFollowers] = useState("");
 
-    const viewType = useState("grid")[0];
-    const { data } = useTalentHubUsersList(viewType);
+    const viewKey = gridView ? "grid" : "list";
+    const { data, isLoading, isError } = useTalentHubUsersList(viewKey);
     console.log(data,"data")
 
 
@@ -135,17 +128,32 @@ export default function TalentGrid() {
             </div>
             {gridView ?
                 <div className={`grid ${gridView ? 'lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6' : 'flex flex-col gap-4'}`}>
-                    {talents.map((talent, index) => (
-                        <Link href={`/dashboard/talent-search/profile-details/1`} key={index}>
-                            <UserCardUi imageUrl={talent.image} alt={talent.name} userName={talent.name} role={talent.role} />
+                    {!data ? 
+                    <>
+                    <UserCardSkeleton /> 
+                    <UserCardSkeleton /> 
+                    <UserCardSkeleton /> 
+                    </>
+                    : data?.data?.map((talent) => (
+                        <Link href={`/dashboard/talent-search/profile-details/${talent?.userId}`} key={talent?.userId}>
+                            <UserCardUi imageUrl={talent.avatar} alt={talent?.username} userName={talent?.username} role={talent?.category} />
                         </Link>
                     ))}
                 </div>
                 :
-                <div className="bg-black flex flex-col py-4">
-                    <div className="w-full max-w-6xl space-y-4">
-                        {usersList.map((user, index) => (
-                            <UserListUi key={index} imageUrl={user.image} alt={user.name} email={user.email} gender={user.gender} category={user.category} age={user.age} location={user.location} userName={user.name} />
+                <div className="bg-black flex flex-col py-4 overflow-x-auto" style={{scrollbarWidth:"thin"}}>
+                    <div className="w-full max-w-6xl space-y-4 grid gap-1">
+                        {!data ?
+                        <>
+                        <TableListSkeleton />
+                        <TableListSkeleton />
+                        <TableListSkeleton />
+                        </>
+                        :
+                        data?.data?.map((user) => (
+                            <Link href={`/dashboard/talent-search/profile-details/${user?.userId}`} key={user?.userId}>
+                            <UserListUi imageUrl={user?.avatar} alt={user?.username} email={user?.fullName} gender={user.gender} category={user.category} age={user.age} location={user.location} userName={user?.username} />
+                            </Link>
                         ))}
                     </div>
                 </div>
@@ -153,48 +161,6 @@ export default function TalentGrid() {
         </div>
     );
 }
-const usersList = [
-    {
-        name: "Evan Yates",
-        email: "evanyates@gmail.com",
-        gender: "Male",
-        category: "Dance (Hip Hop)",
-        age: 25,
-        location: "Miami, Florida",
-        campaignName:"T-Mobile",
-        image: "/png/jason.png", // Change this to your actual image path
-    },
-    {
-        name: "Evan Yates",
-        email: "evanyates@gmail.com",
-        gender: "Male",
-        category: "Dance (Hip Hop)",
-        age: 25,
-        location: "Miami, Florida",
-        campaignName:"T-Mobile",
-        image: "/png/jason.png", // Change this to your actual image path
-    },
-    {
-        name: "Evan Yates",
-        email: "evanyates@gmail.com",
-        gender: "Male",
-        category: "Dance (Hip Hop)",
-        age: 25,
-        location: "Miami, Florida",
-        campaignName:"T-Mobile",
-        image: "/png/jason.png", // Change this to your actual image path
-    },
-    {
-        name: "Evan Yates",
-        email: "evanyates@gmail.com",
-        gender: "Male",
-        category: "Dance (Hip Hop)",
-        age: 25,
-        location: "Miami, Florida",
-        campaignName:"T-Mobile",
-        image: "/png/jason.png", // Change this to your actual image path
-    },
-]
 const categoryCollection = [
     {
         key:"1",

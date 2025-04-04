@@ -4,7 +4,7 @@ import { setupDevPlatform } from "@cloudflare/next-on-pages/next-dev";
 const nextConfig = {
   reactStrictMode: false, // Disable React Strict Mode
   images: {
-    domains: ["static.joinbelive.com", "static.joinhype.live"], // Add external image domains here
+    domains: ["static.joinbelive.com", "static.joinhype.live", "imagedelivery.net"], // Add external image domains here
   },
 };
 

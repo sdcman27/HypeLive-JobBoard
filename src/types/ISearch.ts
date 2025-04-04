@@ -1,0 +1,40 @@
+export interface UserData {
+  userId: string;
+  username: string;
+  avatar: string;
+  category: string;
+  thumbnail?: string | null;
+  url?: string | null;
+  location?: string;
+  dob?: string | null;
+  followerCount: number;
+  gender?: string | null;
+  fullName?: string | null;
+  age?: number | null;
+  }
+  
+ export interface IUsersList {
+    data: UserData[];
+    totalCount: string;
+  }
+  
+  export interface ITalentSearchProfile {
+    userId: string;
+    username: string;
+    firstName: string;
+    avatar: string;
+    linkedin: string;
+    spotify: string | null;
+    twitter: string;
+    instagram: string;
+    followers: number;
+    lastName: string;
+    bio: string;
+    category: string;
+    thumbnail: string | null;
+    url: string | null;
+    location: string;
+    dob: string; // ISO date string
+    followerCount: number;
+  }
+  

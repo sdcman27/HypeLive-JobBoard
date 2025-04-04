@@ -2,7 +2,7 @@
 
 import { ServerActionResponse } from "./error";
 import { UserService } from "../talent-api/user-service";
-import { IUser } from "../interface/IUser";
+import { IUser } from "@/types/IUser";
 // import { isActionError, ServerActionResponse } from "@/lib/actions/error";
 
 
