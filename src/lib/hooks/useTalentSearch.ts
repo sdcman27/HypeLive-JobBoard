@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchTalentHubUsersDetails, fetchTalentHubUsersList } from "../api/talentSearch";
+import { fetchTalentHubUsersDetails, fetchTalentHubUsersList, fetchTalentSearchCategory } from "../api/talentSearch";
 import { QueryKeys } from "../enums/enums";
-import { ITalentSearchProfile } from "@/types/ISearch";
 
 
 export const useTalentHubUsersList = (viewType: string) => {
@@ -13,10 +12,17 @@ export const useTalentHubUsersList = (viewType: string) => {
       });
 };
 export const useTalentHubUserDetails = (userId: string) => {
-    return useQuery<ITalentSearchProfile, Error, ITalentSearchProfile, [string, string]>({
+    return useQuery({
         queryKey: [QueryKeys.TALENT_HUB_USERS_DETAILS, userId],
         queryFn: () => fetchTalentHubUsersDetails(userId),
         enabled:Boolean(userId),
+        retry: 1, 
+      });
+};
+export const useTalentHubCategory = () => {
+    return useQuery({
+        queryKey: [QueryKeys.TALENT_HUB_USERS_DETAILS],
+        queryFn: () => fetchTalentSearchCategory(),        
         retry: 1, 
       });
 };

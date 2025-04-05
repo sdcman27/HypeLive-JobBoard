@@ -5,7 +5,7 @@ import TableListSkeleton from "@/components/skeleton/table-list/table-list";
 import UserCardSkeleton from "@/components/skeleton/user-card/user-card";
 import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import UserListUi from "@/components/user-list-ui/userList-ui";
-import { useTalentHubUsersList } from "@/lib/hooks/useTalentSearch";
+import { useTalentHubCategory, useTalentHubUsersList } from "@/lib/hooks/useTalentSearch";
 import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -18,10 +18,18 @@ export default function TalentGrid() {
     const [location, setLocation] = useState("");
     const [gender, setGender] = useState("");
     const [followers, setFollowers] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState("all")
 
     const viewKey = gridView ? "grid" : "list";
     const { data } = useTalentHubUsersList(viewKey);
-    console.log(data,"data")
+    console.log(data, "data")
+
+    const { data: categoryData, isError } = useTalentHubCategory();
+    console.log(categoryData, "category data")
+    if (isError) {
+        return console.log("Error in fetching all categories")
+    }
+    console.log(selectedCategory, "selected category")
 
 
     return (
@@ -36,10 +44,21 @@ export default function TalentGrid() {
                     />
                     <Search className="absolute left-3 top-3 text-gray-400" />
                 </div>
-                
-                    <SelectDropdown options={categoryCollection} name="category" id="category" className="!w-[195px]" />
-                   
-              
+                <select
+                    name="category"
+                    id={"category"}
+                    className={`w-full h-full max-w-[240px] border border-primary !rounded-md focus:outline-none py-2 px-2 cursor-pointer`}
+                    onChange={(e) => setSelectedCategory(e.target.value)}
+                >
+                    <option className="bg-black" value="all">All Category</option>
+                    {categoryData?.map((category, index) => (
+                        <option className="bg-black" key={index} value={category}>
+                            {category}
+                        </option>
+                    ))}
+                </select>
+
+
                 <button className="bg-theme px-4 py-2 rounded-lg cursor-pointer" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
             </div>
             {/* advance filter */}
@@ -116,7 +135,7 @@ export default function TalentGrid() {
                 <div className="flex gap-2 bg-light w-fit rounded-full p-1">
                     <button
                         className={`px-4 py-2 rounded-full text-sm cursor-pointer ${gridView ? 'bg-theme font-semibold' : 'bg-transparent text-black'}`}
-                        onClick={() => ( setGridView(true), setAdvanceFilter(false) )}>
+                        onClick={() => (setGridView(true), setAdvanceFilter(false))}>
                         Grid View
                     </button>
                     <button
@@ -128,55 +147,84 @@ export default function TalentGrid() {
             </div>
             {gridView ?
                 <div className={`grid ${gridView ? 'lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6' : 'flex flex-col gap-4'}`}>
-                    {!data ? 
-                    <>
-                    <UserCardSkeleton /> 
-                    <UserCardSkeleton /> 
-                    <UserCardSkeleton /> 
-                    </>
-                    : data?.data?.map((talent) => (
-                        <Link href={`/dashboard/talent-search/profile-details/${talent?.userId}`} key={talent?.userId}>
-                            <UserCardUi imageUrl={talent.avatar} alt={talent?.username} userName={talent?.username} role={talent?.category} />
-                        </Link>
-                    ))}
+                    {!data ?
+                        <>
+                            <UserCardSkeleton />
+                            <UserCardSkeleton />
+                            <UserCardSkeleton />
+                        </>
+                        : 
+                        (() => {
+                            const filteredTalent = data?.data?.filter((talent) =>
+                                selectedCategory === "all"
+                                    ? true
+                                    : talent.category === selectedCategory
+                            ) || [];
+
+                            if (filteredTalent.length === 0) {
+                                return (
+                                    <div className="text-white text-lg">
+                                        No records found
+                                    </div>
+                                );
+                            }
+
+                            return filteredTalent.map((talent) => (
+                                <Link
+                                    href={`/dashboard/talent-search/profile-details/${talent.userId}`}
+                                    key={talent.userId}
+                                >
+
+                                    <UserCardUi
+                                        imageUrl={talent.avatar}
+                                        alt={talent.username}
+                                        userName={talent.username}
+                                        role={talent.category}
+                                    />
+                                </Link>
+                            ));
+                        })()}
+
                 </div>
                 :
-                <div className="bg-black flex flex-col py-4 overflow-x-auto" style={{scrollbarWidth:"thin"}}>
+                <div className="bg-black flex flex-col py-4 overflow-x-auto" style={{ scrollbarWidth: "thin" }}>
                     <div className="w-full max-w-6xl space-y-4 grid gap-1">
                         {!data ?
-                        <>
-                        <TableListSkeleton />
-                        <TableListSkeleton />
-                        <TableListSkeleton />
-                        </>
-                        :
-                        data?.data?.map((user) => (
-                            <Link href={`/dashboard/talent-search/profile-details/${user?.userId}`} key={user?.userId}>
-                            <UserListUi imageUrl={user?.avatar} alt={user?.username} email={user?.fullName} gender={user.gender} category={user.category} age={user.age} location={user.location} userName={user?.username} />
-                            </Link>
-                        ))}
+                            <>
+                                <TableListSkeleton />
+                                <TableListSkeleton />
+                                <TableListSkeleton />
+                            </>
+                            :
+                            (() => {
+                                const filteredTalent = data?.data?.filter((talent) =>
+                                    selectedCategory === "all"
+                                        ? true
+                                        : talent.category === selectedCategory
+                                ) || [];
+    
+                                if (filteredTalent.length === 0) {
+                                    return (
+                                        <div className="text-white text-white text-lg">
+                                            No records found
+                                        </div>
+                                    );
+                                }
+    
+                                return filteredTalent.map((user) => (
+                                    <Link
+                                        href={`/dashboard/talent-search/profile-details/${user.userId}`}
+                                        key={user.userId}
+                                    >
+                                            <UserListUi imageUrl={user?.avatar} alt={user?.username} email={user?.fullName} gender={user.gender} category={user.category} age={user.age} location={user.location} userName={user?.username} />
+    
+                                       
+                                    </Link>
+                                ));
+                            })()}
                     </div>
                 </div>
             }
         </div>
     );
 }
-const categoryCollection = [
-    {
-        key:"1",
-        value:"category",
-        label:"Category"
-    },
-    {
-        key:"2",
-
-        value:"a",
-        label:"A"
-    },
-    {
-        key:"3",
-
-        value:"b",
-        label:"B"
-    },
-]

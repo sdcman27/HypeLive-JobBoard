@@ -37,4 +37,31 @@ export interface UserData {
     dob: string; // ISO date string
     followerCount: number;
   }
-  
+  export type TalentCategory = 
+  | "Musician (solo)"
+  | "Musician (group)"
+  | "Musician (Composer)"
+  | "Musician (Song Writer)"
+  | "Musician (DJ)"
+  | "Musician (Producer)"
+  | "Musician (Instrumentalist)"
+  | "Musician (Singer)"
+  | "Musician (Backup Singer)"
+  | "Actors (Drama)"
+  | "Actors (Comedian)"
+  | "Actors(LGBTQ)"
+  | "Actors (Horror)"
+  | "Actors (Reality)"
+  | "Actors (Science Fiction)"
+  | "Actors (Action)"
+  | "Actors (Fantasy)"
+  | "Actors (Commercials)"
+  | "Actors (Extras)"
+  | "Actors (Background Talent)"
+  | "Actors (Voice Over)"
+  | "Actors (Documentary)"
+  | "Actors (Broadway)"
+  | "Actors (General)"
+  | "Filmmaker";
+
+export type TalentCategoryList = TalentCategory[];
