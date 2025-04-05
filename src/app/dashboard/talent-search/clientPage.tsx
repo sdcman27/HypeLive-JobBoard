@@ -27,8 +27,9 @@ export default function TalentGrid() {
     const { data: categoryData, isError } = useTalentHubCategory();
     console.log(categoryData, "category data")
     if (isError) {
-        return console.log("Error in fetching all categories")
-    }
+        console.error("Error in fetching all categories");
+        return <div className="text-red-500">Failed to load categories</div>;
+      }
     console.log(selectedCategory, "selected category")
 
 
