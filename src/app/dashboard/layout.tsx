@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito_Sans } from "next/font/google";
 import QueryProvider from "../QueryProvider";
-import { Header } from "@/components/header/header";
+import Header from "@/components/header/header";
 import Sidebar from "@/components/sidebar/sidebar";
 import { createClient } from "../server";
 import { isSuperAdmin } from "@/lib/actions/userActions";

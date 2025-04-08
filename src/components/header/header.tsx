@@ -1,20 +1,32 @@
-import { Mic, Search } from "lucide-react";
 import Image from "next/image"
 import ProfileComponent from "../profile";
+import { fetchTalentHubUsersList } from "@/lib/api/talentSearch";
+import React from "react";
+import SearchUsersGlobal from "../search-global/search-global";
+import { UserData } from "@/types/ISearch";
 
-export const Header = ()=>{
-    return(
+export default async function Header() {
+    let usersList: UserData[] = [];
+
+    try {
+        const data = await fetchTalentHubUsersList("grid");
+        console.log(data, "users lelo");
+        usersList = Array.isArray(data?.data) ? data.data : [];
+    } catch (error) {
+        console.error("Error fetching users list:", error);
+        usersList = []; // fallback safe value
+    }
+
+
+    console.log(usersList, "users lelo")
+    return (
         <div className="py-2 px-4 flex items-center justify-between z-[99] bg-black border-b border-[#515151]">
             <div>
                 <Image src="/svg/Hype-Live.svg" alt="logo" width={80} height={45} />
             </div>
-            <div className="border border-primary rounded-full flex justify-between h-fit items-center overflow-hidden">
-            <Search size={30} className="px-1 py-2 border-r border-primary !rounded-none !border-l-0 !border-t-0 !border-b-0" />
-                <input type="search" placeholder="Search" className="focus-visible:outline-none focus:border-0 px-2" />
-                <Mic size={30} className="px-1 py-2 border-l border-primary !rounded-none !border-r-0 !border-t-0 !border-b-0" />
-            </div>
+            <SearchUsersGlobal Userslist={usersList} />
             <div>
-          <ProfileComponent />
+                <ProfileComponent />
 
             </div>
         </div>

@@ -11,6 +11,7 @@ import Image from "next/image";
 import { useTalentHubUserDetails } from "@/lib/hooks/useTalentSearch";
 import UserCardSkeleton from "@/components/skeleton/user-card/user-card";
 import React from "react";
+import Link from "next/link";
 
 type Params = Promise<{ id: string }>
 export default function ProfileDetails({ params }: { params: Params }) {
@@ -50,21 +51,29 @@ export default function ProfileDetails({ params }: { params: Params }) {
                 <div className="w-fit">
                     <UserCardUi profile imageUrl={data?.avatar || "/dummy-user.avif"} userName={data?.username || "--"} role={data?.category || "--"} alt={data?.username || "profile"} />
                     <div className="flex gap-6 justify-center mt-4">
-                        <TwitterIcon />
-                        <InstagramIcon />
-                        <LinkedInIcon />
-                        <SpotifyIcon />
+                        <Link href={data?.twitter ?? "#"} target="_blank">
+                            <TwitterIcon />
+                        </Link>
+                        <Link href={data?.instagram ?? "#"} target="_blank">
+                            <InstagramIcon />
+                        </Link>
+                        <Link href={data?.linkedin ?? "#"} target="_blank">
+                            <LinkedInIcon />
+                        </Link>
+                        <Link href={data?.spotify ?? "#"} target="_blank">
+                            <SpotifyIcon />
+                        </Link>
                     </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-x-6 gap-y-8 h-fit">
-                    <CustomInput placeholder="Full name" value={data?.firstName || "--"} icon={UserIcon} alt="user" readOnly />
-                    <CustomInput placeholder="Username" value={data?.username || "--"} icon={UserNameIcon} alt="username" readOnly />
-                    <CustomInput placeholder="Location" value={data?.location || "--"} icon={LocationIcon} alt="location" readOnly />
+                    <CustomInput placeholder="Full name" value={data?.firstName ?? "--"} icon={UserIcon} alt="user" readOnly />
+                    <CustomInput placeholder="Username" value={data?.username ?? "--"} icon={UserNameIcon} alt="username" readOnly />
+                    <CustomInput placeholder="Location" value={data?.location ?? "--"} icon={LocationIcon} alt="location" readOnly />
                     <CustomInput placeholder="Birthdate" value={data?.dob ? data?.dob.split("T")[0] : "--"} readOnly />
                     <CustomInput placeholder="Email Address" readOnly />
-                    <CustomInput placeholder="Gender" readOnly />
-                    <CustomInput placeholder="Contracts" readOnly />
-                    <CustomInput placeholder="Follower Count" value={data?.followerCount || "--"} alt="followers" icon={FollowersIcon} readOnly />
+                    <CustomInput placeholder="Gender" readOnly value={data?.gender ?? "--"} />
+                    <CustomInput placeholder="Contracts" value={data?.contractCount ?? "--"} readOnly />
+                    <CustomInput placeholder="Follower Count" value={data?.followerCount ?? "--"} alt="followers" icon={FollowersIcon} readOnly />
                 </div>
             </div>
             <div className="my-8">
@@ -72,6 +81,7 @@ export default function ProfileDetails({ params }: { params: Params }) {
             </div>
             <div className="my-8">
                 <Image src="/jpg/player.jpg" alt="player" width={1050} height={1050} priority className="w-full" />
+                {/* <video src={data?.url ?? ""}></video> */}
             </div>
         </div>
     )

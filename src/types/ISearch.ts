@@ -30,6 +30,8 @@ export interface UserData {
     followers: number;
     lastName: string;
     bio: string;
+  contractCount: number | null,
+  gender: string | "",
     category: string;
     thumbnail: string | null;
     url: string | null;

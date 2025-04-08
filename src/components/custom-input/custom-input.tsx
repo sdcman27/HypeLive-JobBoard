@@ -20,7 +20,7 @@ const CustomInput: React.FC<InputProps> = ({ error, icon,alt, ...props }) => {
         }
 
         <input
-          className={`w-full px-3 py-2 border border-primary h-[52px] !rounded-lg focus:outline-none
+          className={`w-full px-3 py-2 border border-primary h-[52px] !rounded-lg focus:outline-none capitalize
             ${error ? "border-red-500 focus:ring-red-300" : ""}
             ${icon ? "pl-9" : ""}`}
           {...props}
