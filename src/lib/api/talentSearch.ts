@@ -11,11 +11,11 @@ export const fetchTalentHubUsersList = async (viewType: string) : Promise<IUsers
 };
 export const fetchTalentHubUsersDetails = async (userId: string) : Promise<ITalentSearchProfile> => {
     const response = await axiosInstance.get(`/talenthub/details/${userId}`);
-    console.log(response.data,"dataaaaa"); 
+    // console.log(response.data,"dataaaaa"); 
     return response.data; 
 };
 export const fetchTalentSearchCategory = async () : Promise<TalentCategoryList> => {
     const response = await axiosInstance.get(`/talenthub/categories`);
-    console.log(response.data,"dataaaaa"); 
+    // console.log(response.data,"dataaaaa"); 
     return response.data; 
 };
