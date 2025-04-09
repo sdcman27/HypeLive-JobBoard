@@ -4,7 +4,7 @@ import AuditionsList from "@/components/auditions-list/auditions-list";
 import { useAuditionsPendingList } from "@/lib/hooks/useAuditions";
 
 export default function PendingAuditions() {
-  try {
+
     const { data, isLoading, isError } = useAuditionsPendingList();
     console.log(data, "pending list");
 
@@ -33,12 +33,4 @@ export default function PendingAuditions() {
         </div>
       </section>
     );
-  } catch (err) {
-    console.error("Unexpected error in PendingAuditions:", err);
-    return (
-      <div className="text-red-500 text-center p-4">
-        Oops! Something went wrong. Please refresh or try again later.
-      </div>
-    );
-  }
-}
+  } 
