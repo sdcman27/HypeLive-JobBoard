@@ -7,3 +7,6 @@ export enum QueryKeys {
 export enum QueryKeys {
     AUDITIONS_USERS_PENDING_LIST = "auditionsUsersPendingList",
 }
+export enum QueryKeys {
+    AUDITIONS_USERS_PAST_LIST = "auditionsUsersPastList",
+}

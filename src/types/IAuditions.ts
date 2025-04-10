@@ -1,5 +1,6 @@
 export interface IAuditionsList {
     id: string;
+    fullName:string;
     roomName: string;
     recruiterId: string;
     talentUserId: string;

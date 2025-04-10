@@ -21,7 +21,7 @@ const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditio
 
               {/* User Info */}
               <div className="ml-4 min-w-[100px]">
-                <h3 className="text-black font-bold text-sm">{audition?.talentUsername || "N/A"}</h3>
+                <h3 className="text-black font-bold text-sm capitalize">{audition?.fullName || "N/A"}</h3>
                 <p className="text-gray-600 text-sm">{audition?.talentUsername || "N/A"}</p>
               </div>
             </div>
