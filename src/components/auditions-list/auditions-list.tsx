@@ -1,7 +1,10 @@
+"use client"
+import { useScheduleAudition } from "@/lib/hooks/useAuditions";
 import { IAuditionsList } from "@/types/IAuditions";
 import Image from "next/image"
 import Link from "next/link";
-import React from "react";
+import { useRouter } from "next/navigation";
+import React, { useEffect } from "react";
 
 interface AuditionsListProps {
   auditions: IAuditionsList[];
@@ -9,6 +12,24 @@ interface AuditionsListProps {
   pastAuditions?: boolean;
 }
 const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditions, pastAuditions }) => {
+  const router = useRouter()
+  const { data,mutate, isPending, isSuccess } = useScheduleAudition();
+  const handleSchedule = (JOBID:string, USERID:string)=>{
+    mutate({
+      talentUserId:USERID,
+      jobId:JOBID
+    })
+  }
+  if(isSuccess){
+    console.log(data, "yhi h");
+  }
+  useEffect(()=>{
+    if(isSuccess && data?.audition?.id){
+      router.push(`/dashboard/auditions/past-auditions/${data?.audition?.id}`)
+
+    }
+  },[data,isSuccess,router])
+  
   return (
     <>
       {auditions
@@ -53,9 +74,12 @@ const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditio
                 </Link>
               }
               {pastAuditions &&
-                <Link href={`/dashboard/auditions/past-auditions/${audition.id}`} className="ml-6 h-fit text-center px-2 w-28 py-1 bg-theme text-white rounded-full cursor-pointer shadow-md hover:scale-105 transition">
+                <div
+                onClick={()=>handleSchedule(audition?.jobId,audition?.talentUserId)}
+                //  href={`/dashboard/auditions/past-auditions/${audition.id}`} 
+                className="ml-6 h-fit text-center px-2 w-28 py-1 bg-theme text-white rounded-full cursor-pointer shadow-md hover:scale-105 transition">
                   View
-                </Link>
+                </div>
               }
             </div>
           </div>

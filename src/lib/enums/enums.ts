@@ -10,3 +10,9 @@ export enum QueryKeys {
 export enum QueryKeys {
     AUDITIONS_USERS_PAST_LIST = "auditionsUsersPastList",
 }
+export enum QueryKeys {
+    GENERATE_JOBID = "generateJobId"
+}
+export enum QueryKeys {
+    AUDITIONS_USERS_PAST_DETAILS = "auditionsUsersPastList",
+}

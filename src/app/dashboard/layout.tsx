@@ -6,6 +6,7 @@ import Sidebar from "@/components/sidebar/sidebar";
 import { createClient } from "../server";
 import { isSuperAdmin } from "@/lib/actions/userActions";
 import { redirect } from "next/navigation";
+import { ToastContainer } from "react-toastify";
 
 export const metadata: Metadata = {
   title: "Talent Hub",
@@ -24,7 +25,7 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const supabase =await createClient();
+  const supabase = await createClient();
 
   const {
     data: { user },
@@ -38,10 +39,18 @@ export default async function RootLayout({
 
   return (
     <main className={`${nunito_Sans.className} flex min-h-screen`}>
-
+      <ToastContainer
+        position="top-right"
+        autoClose={3000}
+        hideProgressBar={false}
+        closeOnClick
+        pauseOnHover
+        draggable
+        theme="dark"
+      />
       <header className="fixed top-0 left-0 right-0 z-40 w-full">
         <Header />
-        
+
       </header>
       <aside
         className="
@@ -76,7 +85,7 @@ export default async function RootLayout({
           "
       >
         <QueryProvider>
-        {children}
+          {children}
         </QueryProvider>
       </main>
     </main>

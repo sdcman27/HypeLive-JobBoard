@@ -16,4 +16,29 @@ export interface IAuditionsList {
     campaignName: string;
     talentCategory: string;
   }
+  export interface IAudition {
+    audition: {
+      id: string;
+      auditionDate:string |null;
+      roomName: string;
+      recruiterId: string;
+      talentUserId: string;
+      jobId: string;
+      scheduledAt: string | null;
+      status: 'pending' | 'approved' | 'rejected' | string;
+      hired: boolean;
+      categoryName:string;
+      notes: string;
+      createdAt: string;
+      updatedAt: string;
+      talentUsername: string;
+      talentAvatar: string;
+      campaignName: string;
+      spotify: string | null;
+      instagram: string | null;
+      linkedin: string | null;
+      twitter: string | null;
+      fullName: string | null;
+    };
+  }
   
