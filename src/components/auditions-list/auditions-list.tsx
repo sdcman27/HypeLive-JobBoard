@@ -13,7 +13,7 @@ interface AuditionsListProps {
 }
 const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditions, pastAuditions }) => {
   const router = useRouter()
-  const { data,mutate, isPending, isSuccess } = useScheduleAudition();
+  const { data,mutate, isSuccess } = useScheduleAudition();
   const handleSchedule = (JOBID:string, USERID:string)=>{
     mutate({
       talentUserId:USERID,
