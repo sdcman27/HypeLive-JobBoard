@@ -16,3 +16,6 @@ export enum QueryKeys {
 export enum QueryKeys {
     AUDITIONS_USERS_PAST_DETAILS = "auditionsUsersPastList",
 }
+export enum MutationKeys {
+    UPDATE_AUDITION = "update-audition",
+}

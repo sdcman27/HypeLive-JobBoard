@@ -20,8 +20,22 @@ export const scheduleAudition = async (data: {
     const response = await axiosInstance.post(`/talenthub/auditions`, data);
     return response.data;
 };
-export const fetchAuditonsPastDetails = async (id:string): Promise<IAudition> => {
+export const fetchAuditonsDetails = async (id:string): Promise<IAudition> => {
     const response = await axiosInstance.get(`/talenthub/auditions/${id}`);
     // console.log(response.data,"dataaaaa"); 
     return response.data;
 };
+interface UpdateAuditionPayload {
+    scheduledAt?: string;
+    status?: string;
+    hired?: boolean;
+    notes?: string;
+  }
+  
+  export const updateAudition = async (
+    callId: string,
+    payload: UpdateAuditionPayload
+  ): Promise<IAudition> => {
+    const response = await axiosInstance.patch(`/talenthub/auditions/${callId}`, payload);
+    return response.data;
+  };

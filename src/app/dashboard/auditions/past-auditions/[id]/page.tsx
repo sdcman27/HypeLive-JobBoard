@@ -3,7 +3,7 @@ import { InstagramIcon, LinkedInIcon, SpotifyIcon, TwitterIcon } from "@/app/ass
 import CustomInput from "@/components/custom-input/custom-input";
 import CustomTextArea from "@/components/custom-textarea/custom-textarea";
 import UserCardUi from "@/components/user-card-ui/userCard-ui";
-import { useAuditionsPastDetails } from "@/lib/hooks/useAuditions";
+import { useAuditionsDetails } from "@/lib/hooks/useAuditions";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -11,7 +11,7 @@ import { useParams } from "next/navigation";
 export default function ViewAuditions() {
     const params = useParams();
     const auditionId = params?.id as string;
-    const { data, isError, isLoading } = useAuditionsPastDetails(auditionId);
+    const { data, isError, isLoading } = useAuditionsDetails(auditionId);
     if (isLoading) {
         return <div>Loading audition details...</div>;
     }

@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { fetchAuditonsPastDetails, fetchAuditonsPastList, fetchAuditonsPendingList, scheduleAudition } from "../api/auditionsAction";
-import { QueryKeys } from "../enums/enums";
+import { fetchAuditonsDetails, fetchAuditonsPastList, fetchAuditonsPendingList, scheduleAudition, updateAudition } from "../api/auditionsAction";
+import { MutationKeys, QueryKeys } from "../enums/enums";
 import { IAudition } from "@/types/IAuditions";
 import { toast } from 'react-toastify';
 
@@ -40,11 +40,29 @@ export const useScheduleAudition = () => {
     },
   });
 };
-export const useAuditionsPastDetails = (id:string) => {
+export const useAuditionsDetails = (id:string) => {
   return useQuery({
       queryKey: [QueryKeys.AUDITIONS_USERS_PAST_DETAILS],
-      queryFn: () => fetchAuditonsPastDetails(id),  
+      queryFn: () => fetchAuditonsDetails(id),  
       enabled:Boolean(id),
       retry: 1, 
     });
+};
+interface UpdateAuditionPayload {
+  scheduledAt?: string;
+  status?: string;
+  hired?: boolean;
+  notes?: string;
+}
+export const useUpdateAudition = () => {
+  return useMutation({
+    mutationKey: [MutationKeys.UPDATE_AUDITION],
+    mutationFn: ({
+      callId,
+      payload,
+    }: {
+      callId: string;
+      payload: UpdateAuditionPayload;
+    }) => updateAudition(callId, payload),
+  });
 };

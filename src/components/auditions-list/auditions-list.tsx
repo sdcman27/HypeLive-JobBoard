@@ -25,7 +25,14 @@ const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditio
   }
   useEffect(()=>{
     if(isSuccess && data?.audition?.id){
-      router.push(`/dashboard/auditions/past-auditions/${data?.audition?.id}`)
+      // console.log(pendingAuditions,pastAuditions,"user type")
+      if(pastAuditions){
+        router.push(`/dashboard/auditions/past-auditions/${data?.audition?.id}`)
+      }
+      else{
+        router.push(`/dashboard/auditions/pending-auditions/${data?.audition?.id}`)
+
+      }
 
     }
   },[data,isSuccess,router])
@@ -69,9 +76,11 @@ const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditio
 
               {/* View Button */}
               {pendingAuditions &&
-                <Link href={`/dashboard/auditions/pending-auditions/${audition?.id}`} className="ml-6 h-fit text-center px-2 w-28 py-1 bg-theme text-white rounded-full cursor-pointer shadow-md hover:scale-105 transition">
+                <div
+                //  href={`/dashboard/auditions/pending-auditions/${audition?.id}`}
+                   onClick={()=>handleSchedule(audition?.jobId,audition?.talentUserId)} className="ml-6 h-fit text-center px-2 w-28 py-1 bg-theme text-white rounded-full cursor-pointer shadow-md hover:scale-105 transition">
                   Start
-                </Link>
+                </div>
               }
               {pastAuditions &&
                 <div
