@@ -2,7 +2,6 @@
 import { useScheduleAudition } from "@/lib/hooks/useAuditions";
 import { IAuditionsList } from "@/types/IAuditions";
 import Image from "next/image"
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import React, { useEffect } from "react";
 
