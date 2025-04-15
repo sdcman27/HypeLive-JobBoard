@@ -9,7 +9,7 @@ export default async function Header() {
     let usersList: UserData[] = [];
 
     try {
-        const data = await fetchTalentHubUsersList("grid");
+        const data = await fetchTalentHubUsersList();
         console.log(data, "users lelo");
         usersList = Array.isArray(data?.data) ? data.data : [];
     } catch (error) {
