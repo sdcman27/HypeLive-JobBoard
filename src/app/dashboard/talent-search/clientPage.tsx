@@ -21,7 +21,7 @@ export default function TalentGrid() {
     const [selectedCategory, setSelectedCategory] = useState("all")
 
    
-    const [filters, setFilters] = useState({
+    const [filters, setFilters] = useState<TalentHubSearchFilters>({
         viewType: "list", // default
       });
 
@@ -42,7 +42,7 @@ export default function TalentGrid() {
 
 
     const handleApplyFilters = () => {
-        const payload: any = {
+        const payload: TalentHubSearchFilters = {
             viewType: "list",
         };
 

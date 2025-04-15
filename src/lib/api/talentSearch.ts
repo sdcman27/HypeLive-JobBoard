@@ -12,11 +12,11 @@ import { axiosInstance } from "../supabase/fetch/axios";
 export const fetchTalentHubUsersList = async (
     filters: TalentHubSearchFilters ={}
   ): Promise<IUsersList> => {
-    const cleanFilters: Record<string, any> = {};
+    const cleanFilters: Partial<Record<keyof TalentHubSearchFilters, string | number>> = {};
 
   Object.entries(filters || {}).forEach(([key, value]) => {
     if (value !== undefined && value !== '') {
-      cleanFilters[key] = value;
+      cleanFilters[key as keyof TalentHubSearchFilters] = value as string | number;
     }
   });
 

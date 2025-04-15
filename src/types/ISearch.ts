@@ -68,7 +68,6 @@ export interface UserData {
 
 export type TalentCategoryList = TalentCategory[];
 
-type ViewType = 'grid' | 'list' | "";
 export interface TalentHubSearchFilters {
   category?: string;
   age?: number | string;
@@ -76,7 +75,7 @@ export interface TalentHubSearchFilters {
   gender?: string;
   followerCount?: number;
   search?: string;
-  viewType?: ViewType;
+  viewType?: 'grid' | 'list' | "";
   page?: number;
   limit?: number;
 }
