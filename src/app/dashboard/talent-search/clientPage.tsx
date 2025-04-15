@@ -26,13 +26,13 @@ export default function TalentGrid() {
       });
 
     const { data, isError: error } = useTalentHubUsersList(filters as TalentHubSearchFilters);
+    const { data: categoryData, isError } = useTalentHubCategory();
     
     if (error) {
         return <div>Error in fetching users list</div>
     }
     console.log(data, "data");
 
-    const { data: categoryData, isError } = useTalentHubCategory();
     console.log(categoryData, "category data")
     if (isError) {
         console.error("Error in fetching all categories");
