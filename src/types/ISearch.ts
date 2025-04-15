@@ -67,3 +67,16 @@ export interface UserData {
   | "Filmmaker";
 
 export type TalentCategoryList = TalentCategory[];
+
+type ViewType = 'grid' | 'list' | "";
+export interface TalentHubSearchFilters {
+  category?: string;
+  age?: number | string;
+  location?: string;
+  gender?: string;
+  followerCount?: number;
+  search?: string;
+  viewType?: ViewType;
+  page?: number;
+  limit?: number;
+}

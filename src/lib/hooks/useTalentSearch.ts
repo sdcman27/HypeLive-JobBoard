@@ -1,13 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchTalentHubUsersDetails, fetchTalentHubUsersList, fetchTalentSearchCategory } from "../api/talentSearch";
 import { QueryKeys } from "../enums/enums";
+import { TalentHubSearchFilters } from "@/types/ISearch";
 
 
-export const useTalentHubUsersList = (viewType: string) => {
+export const useTalentHubUsersList = (filters: TalentHubSearchFilters) => {
     return useQuery({
-        queryKey: [QueryKeys.TALENT_HUB_USERS, viewType],
-        queryFn: () => fetchTalentHubUsersList(viewType),
-        enabled:Boolean(viewType),
+        queryKey: [QueryKeys.TALENT_HUB_USERS, filters],
+        queryFn: () => fetchTalentHubUsersList(filters),
+        enabled:Boolean(filters),
         retry: 1, 
       });
 };

@@ -5,6 +5,7 @@ import UserCardSkeleton from "@/components/skeleton/user-card/user-card";
 import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import UserListUi from "@/components/user-list-ui/userList-ui";
 import { useTalentHubCategory, useTalentHubUsersList } from "@/lib/hooks/useTalentSearch";
+import { TalentHubSearchFilters } from "@/types/ISearch";
 import { Search, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
@@ -19,17 +20,40 @@ export default function TalentGrid() {
     const [followers, setFollowers] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("all")
 
-    const viewKey = gridView ? "grid" : "list";
-    const { data } = useTalentHubUsersList(viewKey);
-    console.log(data, "data")
+   
+    const [filters, setFilters] = useState({
+        viewType: "list", // default
+      });
+
+    const { data, isError: error } = useTalentHubUsersList(filters as TalentHubSearchFilters);
+    
+    if (error) {
+        return <div>Error in fetching users list</div>
+    }
+    console.log(data, "data");
 
     const { data: categoryData, isError } = useTalentHubCategory();
     console.log(categoryData, "category data")
     if (isError) {
         console.error("Error in fetching all categories");
         return <div className="text-red-500">Failed to load categories</div>;
-      }
+    }
     console.log(selectedCategory, "selected category")
+
+
+    const handleApplyFilters = () => {
+        const payload: any = {
+            viewType: "list",
+        };
+
+        if (category && category !== "all") payload.category = category;
+        if (age) payload.age = Number(age);
+        if (location) payload.location = location;
+        if (gender) payload.gender = gender;
+        if (followers) payload.followerCount = Number(followers);
+
+        setFilters(payload);
+    };
 
 
     return (
@@ -62,7 +86,7 @@ export default function TalentGrid() {
                 <button className="bg-theme px-4 py-2 rounded-lg cursor-pointer" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
             </div>
             {/* advance filter */}
-            {!gridView && advanceFilter &&
+            {advanceFilter &&
                 <div className="bg-[#141714] text-white p-6 rounded-xl shadow-lg w-full max-w-4xl mx-auto sm:mt-8 mt-4 relative">
                     <h2 className="text-lg font-semibold mb-4">Advanced Filters</h2>
                     <div className="grid grid-cols-2 md:grid-cols-2 gap-4">
@@ -72,23 +96,22 @@ export default function TalentGrid() {
                             onChange={(e) => setCategory(e.target.value)}
                             className="w-full p-3 border border-primary bg-transparent !rounded-md text-white focus:outline-none"
                         >
-                            <option value="" className="bg-black">Category</option>
-                            <option value="Dance" className="bg-black">Dance</option>
-                            <option value="Music" className="bg-black">Music</option>
-                            <option value="Sports" className="bg-black">Sports</option>
+                            <option className="bg-black" value="all">All Category</option>
+                            {categoryData?.map((cat, idx) => (
+                                <option key={idx} value={cat} className="bg-black">
+                                    {cat}
+                                </option>
+                            ))}
                         </select>
 
-                        {/* Age Dropdown */}
-                        <select
+                        {/* Age Input */}
+                        <input
+                            type="number"
+                            placeholder="Age"
                             value={age}
                             onChange={(e) => setAge(e.target.value)}
-                            className="w-full p-3 border border-primary bg-transparent !rounded-md text-white focus:outline-none"
-                        >
-                            <option value="" className="bg-black">Age</option>
-                            <option value="18-25" className="bg-black">18-25</option>
-                            <option value="26-35" className="bg-black">26-35</option>
-                            <option value="36+" className="bg-black">36+</option>
-                        </select>
+                            className="w-full p-3 border border-primary bg-transparent !rounded-md text-white placeholder-gray-400 focus:outline-none"
+                        />
 
                         {/* Location Input */}
                         <input
@@ -106,9 +129,9 @@ export default function TalentGrid() {
                             className="w-full p-3 border border-primary bg-transparent !rounded-md text-white focus:outline-none"
                         >
                             <option value="" className="bg-black">Gender</option>
-                            <option value="Male" className="bg-black">Male</option>
-                            <option value="Female" className="bg-black">Female</option>
-                            <option value="Other" className="bg-black">Other</option>
+                            <option value="male" className="bg-black">Male</option>
+                            <option value="female" className="bg-black">Female</option>
+                            <option value="other" className="bg-black">Other</option>
                         </select>
 
                         {/* Follower Count Input */}
@@ -123,10 +146,14 @@ export default function TalentGrid() {
 
                     {/* Apply Filters Button */}
                     <div className="mt-6 flex justify-end">
-                        <button className="bg-theme cursor-pointer text-black font-semibold px-6 py-2 rounded-md hover:opacity-80 transition">
+                        <button
+                            className="bg-theme cursor-pointer text-black font-semibold px-6 py-2 rounded-md hover:opacity-80 transition"
+                            onClick={handleApplyFilters}
+                        >
                             Apply Filters
                         </button>
                     </div>
+
                     <X className="absolute top-4 right-4 cursor-pointer" onClick={() => setAdvanceFilter(false)} />
                 </div>
             }
@@ -135,7 +162,7 @@ export default function TalentGrid() {
                 <div className="flex gap-2 bg-light w-fit rounded-full p-1">
                     <button
                         className={`px-4 py-2 rounded-full text-sm cursor-pointer ${gridView ? 'bg-theme font-semibold' : 'bg-transparent text-black'}`}
-                        onClick={() => (setGridView(true), setAdvanceFilter(false))}>
+                        onClick={() => (setGridView(true))}>
                         Grid View
                     </button>
                     <button
@@ -153,7 +180,7 @@ export default function TalentGrid() {
                             <UserCardSkeleton />
                             <UserCardSkeleton />
                         </>
-                        : 
+                        :
                         (() => {
                             const filteredTalent = data?.data?.filter((talent) =>
                                 selectedCategory === "all"
@@ -202,7 +229,7 @@ export default function TalentGrid() {
                                         ? true
                                         : talent.category === selectedCategory
                                 ) || [];
-    
+
                                 if (filteredTalent.length === 0) {
                                     return (
                                         <div className="text-white text-white text-lg">
@@ -210,15 +237,15 @@ export default function TalentGrid() {
                                         </div>
                                     );
                                 }
-    
+
                                 return filteredTalent.map((user) => (
                                     <Link
                                         href={`/dashboard/talent-search/profile-details/${user.userId}`}
                                         key={user.userId}
                                     >
-                                            <UserListUi imageUrl={user?.avatar} alt={user?.username} email={user?.fullName} gender={user.gender} category={user.category} age={user.age} location={user.location} userName={user?.username} />
-    
-                                       
+                                        <UserListUi imageUrl={user?.avatar} alt={user?.username} email={user?.fullName} gender={user.gender} category={user.category} age={user.age} location={user.location} userName={user?.username} />
+
+
                                     </Link>
                                 ));
                             })()}
