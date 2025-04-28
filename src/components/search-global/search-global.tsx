@@ -1,6 +1,5 @@
 "use client"
 import { UserData } from "@/types/ISearch";
-import { Mic, Search } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";

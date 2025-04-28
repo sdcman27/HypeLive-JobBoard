@@ -6,7 +6,7 @@ import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import UserListUi from "@/components/user-list-ui/userList-ui";
 import { useTalentHubCategory, useTalentHubUsersList } from "@/lib/hooks/useTalentSearch";
 import { TalentHubSearchFilters } from "@/types/ISearch";
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
