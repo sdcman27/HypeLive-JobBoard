@@ -26,10 +26,12 @@ const SearchUsersGlobal: React.FC<SearchUsersGlobalProps> = ({ Userslist }) => {
     console.log(Userslist, "list")
     return (
         <div className="relative">
-            <div className="border border-primary rounded-full flex justify-between h-fit items-center overflow-hidden">
-                <Search size={30} className="px-1 py-2 border-r border-primary !rounded-none !border-l-0 !border-t-0 !border-b-0" />
-                <input type="search" onChange={(e) => setSearchTerm(e.target.value)} value={searchTerm} placeholder="Search" className="focus-visible:outline-none focus:border-0 px-2" />
-                <Mic size={30} className="px-1 py-2 border-l border-primary !rounded-none !border-r-0 !border-t-0 !border-b-0" />
+            <div className="border border-primary rounded-lg flex justify-between h-fit items-center overflow-hidden py-1.5 pr-4 pl-1 bg-[#292720]">
+                {/* <Search size={30} className="px-1 py-2 border-r border-primary !rounded-none !border-l-0 !border-t-0 !border-b-0" /> */}
+                <input type="search" onChange={(e) => setSearchTerm(e.target.value)} value={searchTerm} placeholder="Search..." className="focus-visible:outline-none focus:border-0 px-2" />
+                {/* <Mic size={30} className="px-1 py-2 border-l border-primary !rounded-none !border-r-0 !border-t-0 !border-b-0" /> */}
+                <Image src={"/svg/mic.svg"} alt="mic" width={18} height={18} className="mr-2" />
+                <Image src={"/svg/search.svg"} alt="search" width={18} height={18} />
             </div>
             {showDropdown && (
                 <div className="absolute top-full max-w-[300px] mt-2 w-full bg-[#1a1a1a] border border-gray-700 rounded-md shadow-lg z-50 max-h-80 overflow-auto">

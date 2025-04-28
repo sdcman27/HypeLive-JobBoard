@@ -47,7 +47,7 @@ export default function ProfileDetails({ params }: { params: Params }) {
     console.log(data, "details")
     return (
         <div className="sm:py-6 max-w-[1550px]">
-            <div className="grid lg:grid-cols-[1fr_2.4fr] gap-12">
+            <div className="grid lg:grid-cols-[1fr_2.4fr] gap-6">
                 <div className="w-fit">
                     <UserCardUi profile imageUrl={data?.avatar || "/dummy-user.avif"} userName={data?.username || "--"} role={data?.category || "--"} alt={data?.username || "profile"} />
                     <div className="flex gap-6 justify-center mt-4">
@@ -65,19 +65,19 @@ export default function ProfileDetails({ params }: { params: Params }) {
                         </Link>
                     </div>
                 </div>
-                <div className="grid sm:grid-cols-2 gap-x-6 gap-y-8 h-fit">
-                    <CustomInput placeholder="Full name" value={data?.firstName ?? "--"} icon={UserIcon} alt="user" readOnly />
-                    <CustomInput placeholder="Username" value={data?.username ?? "--"} icon={UserNameIcon} alt="username" readOnly />
-                    <CustomInput placeholder="Location" value={data?.location ?? "--"} icon={LocationIcon} alt="location" readOnly />
-                    <CustomInput placeholder="Birthdate" value={data?.dob ? data?.dob.split("T")[0] : "--"} readOnly />
-                    <CustomInput placeholder="Email Address" readOnly />
-                    <CustomInput placeholder="Gender" readOnly value={data?.gender ?? "--"} />
-                    <CustomInput placeholder="Contracts" value={data?.contractCount ?? "--"} readOnly />
-                    <CustomInput placeholder="Follower Count" value={data?.followerCount ?? "--"} alt="followers" icon={FollowersIcon} readOnly />
+                <div className="grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-x-6 gap-y-8 h-fit">
+                    <CustomInput placeholder="Full name" value={data?.firstName ?? "--"} icon={UserIcon} alt="user" readOnly secondary />
+                    <CustomInput placeholder="Username" value={data?.username ?? "--"} icon={UserNameIcon} alt="username" readOnly secondary />
+                    <CustomInput placeholder="Location" value={data?.location ?? "--"} icon={LocationIcon} alt="location" readOnly secondary />
+                    <CustomInput placeholder="Birthdate" value={data?.dob ? data?.dob.split("T")[0] : "--"} readOnly secondary />
+                    <CustomInput placeholder="Email Address" readOnly secondary />
+                    <CustomInput placeholder="Gender" readOnly value={data?.gender ?? "--"} secondary />
+                    <CustomInput placeholder="Contracts" value={data?.contractCount ?? "--"} readOnly secondary />
+                    <CustomInput placeholder="Follower Count" value={data?.followerCount ?? "--"} alt="followers" icon={FollowersIcon} readOnly secondary />
                 </div>
             </div>
             <div className="my-8">
-                <CustomTextArea rows={4} readOnly value={data?.bio} />
+                <CustomTextArea rows={4} readOnly value={data?.bio} secondary />
             </div>
             <div className="my-8">
                 <Image src="/jpg/player.jpg" alt="player" width={1050} height={1050} priority className="w-full" />

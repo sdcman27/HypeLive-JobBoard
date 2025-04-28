@@ -13,19 +13,26 @@ body {
   color: var(--white);
   font-family: Arial, Helvetica, sans-serif;
 }
-.border-primary {
+/* .border-primary {
   border: 1px solid transparent;
-  border-radius: 9999px; /* Fully rounded corners */
+  border-radius: 9999px; 
   background-image: linear-gradient(black, black), 
                     linear-gradient(90deg, #746430, #CFBC8D, #766532);
   background-origin: border-box;
   background-clip: padding-box, border-box;
+} */
+ .border-primary{
+  border: 1px solid #E1C258;
+ }
+ .border-secondary {
+  border: 1px solid #a29f94;
 }
 .bg-primary{
   background-color: var(--primary);
 }
 .bg-theme{
-  background: linear-gradient(90deg, #746430, #CFBC8D, #766532);
+  /* background: linear-gradient(90deg, #746430, #CFBC8D, #766532); */
+  background-color: #E1C258;
   color: var(--black);
 }
 .hover-bg-theme:hover{

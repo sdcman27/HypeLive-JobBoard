@@ -3,6 +3,7 @@ import React from "react";
 import { routes } from "./routes";
 import SidebarItem from "./Sidebaritems";
 import Link from "next/link";
+import Image from "next/image";
 
 const Sidebar = () => {
   const [activeRoute, setActiveRoute] = React.useState<string | null>(null);
@@ -14,14 +15,14 @@ const Sidebar = () => {
     }
   }, [activeRoute]);
 
-  const setSidebar = (link:string)=>{
+  const setSidebar = (link: string) => {
     sessionStorage.setItem("activeRoute", link);
     setActiveRoute(link);
-    
+
   }
   return (
-    <nav className="h-full text-white border-r border-[#515151] flex flex-col w-full justify-between pt-8 pb-12">
-      <div className="flex flex-col ">
+    <nav className="h-full text-white flex flex-col w-full justify-between pt-8 pb-12">
+      <div className="flex flex-col px-4">
         {routes.map((route) => (
           <SidebarItem
             key={route.href}
@@ -30,13 +31,26 @@ const Sidebar = () => {
             href={route.href}
             target={route.label === "Support" ? "_self" : "_self"}
             isActive={activeRoute === route.href}
-            onClick={()=>setSidebar(route.href)}
+            onClick={() => setSidebar(route.href)}
           />
         ))}
       </div>
-      <div className="px-4">
-        <Link href={""} className="block mb-3">Privacy</Link>
-        <Link href={""}>Terms</Link>
+      <div className="px-4 bg-[#E1C258] px-4 rounded-xl mx-4 text-black font-semibold py-4">
+        <Link href={""} className="flex items-center justify-between mb-3">
+        <div>
+          <Image src={"/svg/privacy.svg"} alt="privacy" width={20} height={20} className="inline-block mr-2" />
+          <span className="relative top-[1.5px]">Privacy</span>
+          </div>
+          <Image src={"/svg/right-arrow.svg"} alt="right-arrow" width={20} height={20} className="inline-block ml-2" />
+
+        </Link>
+        <Link href={""} className="flex items-center justify-between mb-3">
+          <div>
+            <Image src={"/svg/terms.svg"} alt="terms" width={20} height={20} className="inline-block mr-2" />
+            <span className="relative top-[1.5px]">Terms</span>
+          </div>
+          <Image src={"/svg/right-arrow.svg"} alt="right-arrow" width={20} height={20} className="inline-block ml-2" />
+        </Link>
 
       </div>
     </nav>

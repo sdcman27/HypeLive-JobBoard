@@ -74,13 +74,13 @@ export default async function RootLayout({
         className="
             flex-grow 
             ml-20
-            mr-10
-            md:ml-64 
+            mr-4
+            md:ml-60
             w-full 
-            md:w-[calc(100%-16rem)]  
+            md:w-[calc(100%-12rem)]  
             transition-all 
             duration-300
-            mt-20
+            mt-8
             p-4
           "
       >

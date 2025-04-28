@@ -6,9 +6,10 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   error?: string;
   icon?: string;
   alt?:string
+  secondary?:boolean
 }
 
-const CustomInput: React.FC<InputProps> = ({ error, icon,alt, ...props }) => {
+const CustomInput: React.FC<InputProps> = ({ secondary,error, icon,alt, ...props }) => {
   return (
     <div className="w-full h-fit">
       
@@ -20,7 +21,7 @@ const CustomInput: React.FC<InputProps> = ({ error, icon,alt, ...props }) => {
         }
 
         <input
-          className={`w-full px-3 py-2 border border-primary h-[52px] !rounded-lg focus:outline-none capitalize
+          className={`w-full px-3 py-2 border ${secondary ? "border-secondary" :"border-primary"}  h-[52px] !rounded-lg focus:outline-none capitalize
             ${error ? "border-red-500 focus:ring-red-300" : ""}
             ${icon ? "pl-9" : ""}`}
           {...props}

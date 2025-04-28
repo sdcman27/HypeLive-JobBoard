@@ -20,12 +20,12 @@ export default async function Header() {
 
     console.log(usersList, "users lelo")
     return (
-        <div className="py-2 px-4 flex items-center justify-between z-[99] bg-black border-b border-[#515151]">
+        <div className="py-2 px-4 flex items-center justify-between z-[99] bg-black">
             <div>
-                <Image src="/svg/Hype-Live.svg" alt="logo" width={80} height={45} />
+                <Image src="/svg/Hype-Live.svg" alt="logo" width={150} height={45} />
             </div>
+            <div className="flex items-center gap-4">
             <SearchUsersGlobal Userslist={usersList} />
-            <div>
                 <ProfileComponent />
 
             </div>

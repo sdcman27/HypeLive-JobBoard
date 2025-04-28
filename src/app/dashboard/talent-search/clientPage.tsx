@@ -7,6 +7,7 @@ import UserListUi from "@/components/user-list-ui/userList-ui";
 import { useTalentHubCategory, useTalentHubUsersList } from "@/lib/hooks/useTalentSearch";
 import { TalentHubSearchFilters } from "@/types/ISearch";
 import { Search, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -20,14 +21,14 @@ export default function TalentGrid() {
     const [followers, setFollowers] = useState("");
     const [selectedCategory, setSelectedCategory] = useState("all")
 
-   
+
     const [filters, setFilters] = useState<TalentHubSearchFilters>({
         viewType: "list", // default
-      });
+    });
 
     const { data, isError: error } = useTalentHubUsersList(filters as TalentHubSearchFilters);
     const { data: categoryData, isError } = useTalentHubCategory();
-    
+
     if (error) {
         return <div>Error in fetching users list</div>
     }
@@ -57,170 +58,141 @@ export default function TalentGrid() {
 
 
     return (
-        <div className="bg-black min-h-screen text-white p-6">
-
-            <div className="flex justify-end gap-4">
-                <div className="w-[195px]">
-                    <CustomInput
-                        type="text"
-                        placeholder="Search"
-                        className="w-full py-2 px-4 bg-gray-800 text-white rounded-lg focus:outline-none"
-                    />
-                    <Search className="absolute left-3 top-3 text-gray-400" />
-                </div>
-                <select
-                    name="category"
-                    id={"category"}
-                    className={`w-full h-full max-w-[240px] border border-primary !rounded-md focus:outline-none py-2 px-2 cursor-pointer`}
-                    onChange={(e) => setSelectedCategory(e.target.value)}
-                >
-                    <option className="bg-black" value="all">All Category</option>
-                    {categoryData?.map((category, index) => (
-                        <option className="bg-black" key={index} value={category}>
-                            {category}
-                        </option>
-                    ))}
-                </select>
-
-
-                <button className="bg-theme px-4 py-2 rounded-lg cursor-pointer" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
-            </div>
-            {/* advance filter */}
-            {advanceFilter &&
-                <div className="bg-[#141714] text-white p-6 rounded-xl shadow-lg w-full max-w-4xl mx-auto sm:mt-8 mt-4 relative">
-                    <h2 className="text-lg font-semibold mb-4">Advanced Filters</h2>
-                    <div className="grid grid-cols-2 md:grid-cols-2 gap-4">
-                        {/* Category Dropdown */}
+        <div className="bg-black min-h-screen text-white py-6">
+            <h2 className="sm:text-xl text-lg font-semibold">Talent Search</h2>
+            <section className="bg-[#232428] rounded-xl mt-4 p-8">
+                <div className="flex justify-between items-center mb-4">
+                    <div className="flex gap-4">
+                        <div className="w-[195px] relative">
+                            <CustomInput
+                                type="text"
+                                placeholder="Search"
+                                className="w-full py-2 px-4 bg-[#2C2D31] !rounded-xl text-white rounded-lg focus:outline-none"
+                            />
+                            {/* <Search className="absolute left-3 top-3 text-gray-400" /> */}
+                            <Image src={"/svg/search-new.svg"} alt="search" width={18} height={18} className="absolute right-3 top-3" />
+                        </div>
+                        <div className="relative">
                         <select
-                            value={category}
-                            onChange={(e) => setCategory(e.target.value)}
-                            className="w-full p-3 border border-primary bg-transparent !rounded-md text-white focus:outline-none"
+                            name="category"
+                            id={"category"}
+                            className={`w-full h-full max-w-[240px] bg-[#2C2D31] !rounded-xl focus:outline-none py-2 pr-2 pl-3 cursor-pointer appearance-none`}
+                            onChange={(e) => setSelectedCategory(e.target.value)}
                         >
                             <option className="bg-black" value="all">All Category</option>
-                            {categoryData?.map((cat, idx) => (
-                                <option key={idx} value={cat} className="bg-black">
-                                    {cat}
+                            {categoryData?.map((category, index) => (
+                                <option className="bg-black" key={index} value={category}>
+                                    {category}
                                 </option>
                             ))}
                         </select>
+                        <Image src={"/svg/dropdown.svg"} alt="arrow" width={20} height={20} className="absolute right-3 top-3" />
+                        </div>
 
-                        {/* Age Input */}
-                        <input
-                            type="number"
-                            placeholder="Age"
-                            value={age}
-                            onChange={(e) => setAge(e.target.value)}
-                            className="w-full p-3 border border-primary bg-transparent !rounded-md text-white placeholder-gray-400 focus:outline-none"
-                        />
-
-                        {/* Location Input */}
-                        <input
-                            type="text"
-                            placeholder="Location"
-                            value={location}
-                            onChange={(e) => setLocation(e.target.value)}
-                            className="w-full p-3 border border-primary bg-transparent !rounded-md text-white placeholder-gray-400 focus:outline-none"
-                        />
-
-                        {/* Gender Dropdown */}
-                        <select
-                            value={gender}
-                            onChange={(e) => setGender(e.target.value)}
-                            className="w-full p-3 border border-primary bg-transparent !rounded-md text-white focus:outline-none"
-                        >
-                            <option value="" className="bg-black">Gender</option>
-                            <option value="male" className="bg-black">Male</option>
-                            <option value="female" className="bg-black">Female</option>
-                            <option value="other" className="bg-black">Other</option>
-                        </select>
-
-                        {/* Follower Count Input */}
-                        <input
-                            type="number"
-                            placeholder="Follower Count"
-                            value={followers}
-                            onChange={(e) => setFollowers(e.target.value)}
-                            className="w-full p-3 border border-primary bg-transparent !rounded-md text-white placeholder-gray-400 focus:outline-none"
-                        />
                     </div>
+                    {/* advance filter */}
 
-                    {/* Apply Filters Button */}
-                    <div className="mt-6 flex justify-end">
-                        <button
-                            className="bg-theme cursor-pointer text-black font-semibold px-6 py-2 rounded-md hover:opacity-80 transition"
-                            onClick={handleApplyFilters}
-                        >
-                            Apply Filters
-                        </button>
+
+                    <div className="flex gap-8 items-center">
+                        <div className="flex gap-2 w-fit rounded-full p-1">
+                            <button
+                                className={`px-4 py-2 flex items-center rounded-xl text-sm cursor-pointer bg-[#2C2D31] ${gridView ? 'border border-white font-semibold' : ''}`}
+                                onClick={() => (setGridView(true))}>
+                                <Image src={"/svg/grid.svg"} alt="grid" width={20} height={20} className="mr-2" />
+                                <span>
+                                    Grid View
+                                </span>
+                            </button>
+                            <button
+                                className={`px-4 py-2 flex items-center rounded-xl text-sm cursor-pointer bg-[#2C2D31] ${!gridView ? 'border border-white font-semibold' : ''}`}
+                                onClick={() => setGridView(false)}>
+                                <Image src={"/svg/list.svg"} alt="grid" width={20} height={20} className="mr-2" />
+                                <span> List View</span>
+
+                            </button>
+                            <button className="bg-theme px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap font-semibold" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
+
+                        </div>
                     </div>
-
-                    <X className="absolute top-4 right-4 cursor-pointer" onClick={() => setAdvanceFilter(false)} />
                 </div>
-            }
-            <div className="flex gap-8 items-center my-6">
-                <h1 className="text-2xl font-bold">Talent</h1>
-                <div className="flex gap-2 bg-light w-fit rounded-full p-1">
-                    <button
-                        className={`px-4 py-2 rounded-full text-sm cursor-pointer ${gridView ? 'bg-theme font-semibold' : 'bg-transparent text-black'}`}
-                        onClick={() => (setGridView(true))}>
-                        Grid View
-                    </button>
-                    <button
-                        className={`px-4 py-2 rounded-full text-sm cursor-pointer ${!gridView ? 'bg-theme font-semibold' : 'bg-transparent text-black'}`}
-                        onClick={() => setGridView(false)}>
-                        List View
-                    </button>
-                </div>
-            </div>
-            {gridView ?
-                <div className={`grid ${gridView ? 'lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 gap-6' : 'flex flex-col gap-4'}`}>
-                    {!data ?
-                        <>
-                            <UserCardSkeleton />
-                            <UserCardSkeleton />
-                            <UserCardSkeleton />
-                        </>
-                        :
-                        (() => {
-                            const filteredTalent = data?.data?.filter((talent) =>
-                                selectedCategory === "all"
-                                    ? true
-                                    : talent.category === selectedCategory
-                            ) || [];
+                {advanceFilter &&
+                    <div className="bg-[#2C2D31] text-white p-6 rounded-xl shadow-lg w-full max-w-4xl mx-auto sm:mt-8 mt-4 relative">
+                        <h2 className="text-lg font-semibold mb-4">Advanced Filters</h2>
+                        <div className="grid grid-cols-2 md:grid-cols-2 gap-4">
+                            {/* Category Dropdown */}
+                            <select
+                                value={category}
+                                onChange={(e) => setCategory(e.target.value)}
+                                className="w-full p-3 border border-primary bg-transparent !rounded-md text-white focus:outline-none"
+                            >
+                                <option className="bg-black" value="all">All Category</option>
+                                {categoryData?.map((cat, idx) => (
+                                    <option key={idx} value={cat} className="bg-black">
+                                        {cat}
+                                    </option>
+                                ))}
+                            </select>
 
-                            if (filteredTalent.length === 0) {
-                                return (
-                                    <div className="text-white text-lg">
-                                        No records found
-                                    </div>
-                                );
-                            }
+                            {/* Age Input */}
+                            <input
+                                type="number"
+                                placeholder="Age"
+                                value={age}
+                                onChange={(e) => setAge(e.target.value)}
+                                className="w-full p-3 border border-primary bg-transparent !rounded-md text-white placeholder-gray-400 focus:outline-none"
+                            />
 
-                            return filteredTalent.map((talent) => (
-                                <Link
-                                    href={`/dashboard/talent-search/profile-details/${talent.userId}`}
-                                    key={talent.userId}
-                                >
+                            {/* Location Input */}
+                            <input
+                                type="text"
+                                placeholder="Location"
+                                value={location}
+                                onChange={(e) => setLocation(e.target.value)}
+                                className="w-full p-3 border border-primary bg-transparent !rounded-md text-white placeholder-gray-400 focus:outline-none"
+                            />
 
-                                    <UserCardUi
-                                        imageUrl={talent.avatar}
-                                        alt={talent.username}
-                                        userName={talent.username}
-                                        role={talent.category}
-                                    />
-                                </Link>
-                            ));
-                        })()}
+                            {/* Gender Dropdown */}
+                            <select
+                                value={gender}
+                                onChange={(e) => setGender(e.target.value)}
+                                className="w-full p-3 border border-primary bg-transparent !rounded-md text-white focus:outline-none"
+                            >
+                                <option value="" className="bg-black">Gender</option>
+                                <option value="male" className="bg-black">Male</option>
+                                <option value="female" className="bg-black">Female</option>
+                                <option value="other" className="bg-black">Other</option>
+                            </select>
 
-                </div>
-                :
-                <div className="bg-black flex flex-col py-4 overflow-x-auto" style={{ scrollbarWidth: "thin" }}>
-                    <div className="w-full max-w-6xl space-y-4 grid gap-1">
+                            {/* Follower Count Input */}
+                            <input
+                                type="number"
+                                placeholder="Follower Count"
+                                value={followers}
+                                onChange={(e) => setFollowers(e.target.value)}
+                                className="w-full p-3 border border-primary bg-transparent !rounded-md text-white placeholder-gray-400 focus:outline-none"
+                            />
+                        </div>
+
+                        {/* Apply Filters Button */}
+                        <div className="mt-6 flex justify-end">
+                            <button
+                                className="bg-theme cursor-pointer text-black font-semibold px-6 py-2 rounded-md hover:opacity-80 transition"
+                                onClick={handleApplyFilters}
+                            >
+                                Apply Filters
+                            </button>
+                        </div>
+
+                        <X className="absolute top-4 right-4 cursor-pointer" onClick={() => setAdvanceFilter(false)} />
+                    </div>
+                }
+                {gridView ?
+                    <div className={`flex mt-8 ${gridView ? 'flex-wrap gap-6' : ' flex-col gap-4'}`}>
                         {!data ?
                             <>
-                                <TableListSkeleton />
-                                <TableListSkeleton />
-                                <TableListSkeleton />
+                                <UserCardSkeleton />
+                                <UserCardSkeleton />
+                                <UserCardSkeleton />
                             </>
                             :
                             (() => {
@@ -232,26 +204,69 @@ export default function TalentGrid() {
 
                                 if (filteredTalent.length === 0) {
                                     return (
-                                        <div className="text-white text-white text-lg">
+                                        <div className="text-white text-lg">
                                             No records found
                                         </div>
                                     );
                                 }
 
-                                return filteredTalent.map((user) => (
+                                return filteredTalent.map((talent) => (
                                     <Link
-                                        href={`/dashboard/talent-search/profile-details/${user.userId}`}
-                                        key={user.userId}
+                                        href={`/dashboard/talent-search/profile-details/${talent.userId}`}
+                                        key={talent.userId}
                                     >
-                                        <UserListUi imageUrl={user?.avatar} alt={user?.username} email={user?.fullName} gender={user.gender} category={user.category} age={user.age} location={user.location} userName={user?.username} />
 
-
+                                        <UserCardUi
+                                            imageUrl={talent.avatar}
+                                            alt={talent.username}
+                                            userName={talent.username}
+                                            role={talent.category}
+                                        />
                                     </Link>
                                 ));
                             })()}
+
                     </div>
-                </div>
-            }
+                    :
+                    <div className="flex flex-col mt-8 overflow-x-auto" style={{ scrollbarWidth: "thin" }}>
+                        <div className="w-full max-w-6xl space-y-4 grid gap-1">
+                            {!data ?
+                                <>
+                                    <TableListSkeleton />
+                                    <TableListSkeleton />
+                                    <TableListSkeleton />
+                                </>
+                                :
+                                (() => {
+                                    const filteredTalent = data?.data?.filter((talent) =>
+                                        selectedCategory === "all"
+                                            ? true
+                                            : talent.category === selectedCategory
+                                    ) || [];
+
+                                    if (filteredTalent.length === 0) {
+                                        return (
+                                            <div className="text-white text-white text-lg">
+                                                No records found
+                                            </div>
+                                        );
+                                    }
+
+                                    return filteredTalent.map((user) => (
+                                        <Link
+                                            href={`/dashboard/talent-search/profile-details/${user.userId}`}
+                                            key={user.userId}
+                                        >
+                                            <UserListUi imageUrl={user?.avatar} alt={user?.username} email={user?.fullName} gender={user.gender} category={user.category} age={user.age} location={user.location} userName={user?.username} />
+
+
+                                        </Link>
+                                    ));
+                                })()}
+                        </div>
+                    </div>
+                }
+            </section>
         </div>
     );
 }
