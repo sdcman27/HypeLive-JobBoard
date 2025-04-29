@@ -4,7 +4,7 @@ import UserIcon from "@/app/assets/svg/user.svg"
 import UserNameIcon from "@/app/assets/svg/username.svg"
 import LocationIcon from "@/app/assets/svg/location.svg"
 import FollowersIcon from "@/app/assets/svg/followers.svg"
-import { InstagramIcon, LinkedInIcon, SpotifyIcon, TwitterIcon } from "@/app/assets/icons/icons";
+// import { InstagramIcon, LinkedInIcon, SpotifyIcon, TwitterIcon } from "@/app/assets/icons/icons";
 import CustomTextArea from "@/components/custom-textarea/custom-textarea";
 import Image from "next/image";
 
@@ -16,10 +16,10 @@ export default function ProfileDetails() {
                 <div className="w-fit">
                     <UserCardUi profile imageUrl="/png/jason.png" userName="Jason Price" role="Dance (Hip Hop)" alt="Dance (Hip Hop)" />
                     <div className="flex gap-6 justify-center mt-4">
-                        <TwitterIcon />
+                        {/* <TwitterIcon />
                         <InstagramIcon />
                         <LinkedInIcon />
-                        <SpotifyIcon />
+                        <SpotifyIcon /> */}
                     </div>
                 </div>
                 <div className="grid sm:grid-cols-2 gap-x-6 gap-y-8 h-fit">
