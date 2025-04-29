@@ -3,7 +3,7 @@
 :root {
   --white: #ffffff;
   --black: #000000;
-  --primary:#cfb05e;
+  --primary:#E1C258;
   --primary-400:#FDE7B7;
   --secondary:#767676;
 }
@@ -25,10 +25,13 @@ body {
   border: 1px solid #E1C258;
  }
  .border-secondary {
-  border: 1px solid #a29f94;
+  border: 1px solid #4f5053;
 }
 .bg-primary{
   background-color: var(--primary);
+}
+.text-primary{
+  color: var(--primary);
 }
 .bg-theme{
   /* background: linear-gradient(90deg, #746430, #CFBC8D, #766532); */

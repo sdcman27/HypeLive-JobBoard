@@ -23,11 +23,11 @@ export default function PendingAuditions() {
 
     return (
       <section>
-        <div className="min-h-full w-full max-w-6xl mx-auto bg-black flex flex-col items-center py-10 px-6">
+        <div className="min-h-full w-full max-w-6xl mx-auto bg-black flex flex-col items-center mt-6">
           <h2 className="text-white text-2xl font-bold mb-6 text-left w-full">
             Pending Auditions
           </h2>
-          <div className="space-y-4 w-full overflow-x-auto w-full" style={{scrollbarWidth:"thin"}}>
+          <div className="w-full bg-[#232428] rounded-xl p-6">
             <AuditionsList auditions={data} pendingAuditions />
           </div>
         </div>

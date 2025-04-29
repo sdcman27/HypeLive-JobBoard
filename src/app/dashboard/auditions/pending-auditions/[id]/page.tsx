@@ -1,5 +1,4 @@
 "use client"
-import { InstagramIcon, LinkedInIcon, SpotifyIcon, TwitterIcon } from "@/app/assets/icons/icons";
 import CustomInput from "@/components/custom-input/custom-input";
 import CustomTextArea from "@/components/custom-textarea/custom-textarea";
 import UserCardUi from "@/components/user-card-ui/userCard-ui";
@@ -20,7 +19,7 @@ export default function StartAuditions() {
   const [auditionsDate, setAuditionsDate] = React.useState<string | null>("")
 
   const { mutate: updateAudition, isPending } = useUpdateAudition();
-  console.log(data,"data")
+  console.log(data, "data")
 
   React.useEffect(() => {
     if (data?.audition?.hired !== undefined) {
@@ -29,8 +28,8 @@ export default function StartAuditions() {
     if (data?.audition?.notes) {
       setNotes(data.audition.notes);
     }
-    if(data?.audition?.scheduledAt){
-        setAuditionsDate(data?.audition?.auditionDate as string)
+    if (data?.audition?.scheduledAt) {
+      setAuditionsDate(data?.audition?.auditionDate as string)
     }
   }, [data]);
 
@@ -41,8 +40,8 @@ export default function StartAuditions() {
         payload: {
           hired: hiredStatus === "hired",
           notes: notes || "",
-        //   scheduledAt: auditionsDate || "",
-          status: hiredStatus==="hired" ? "completed" : "pending"
+          //   scheduledAt: auditionsDate || "",
+          status: hiredStatus === "hired" ? "completed" : "pending"
         },
       },
       {
@@ -75,17 +74,17 @@ export default function StartAuditions() {
             alt={data?.audition?.talentUsername}
           />
           <div className="flex gap-6 justify-center mt-4">
-            <Link href={data?.audition?.twitter || ""}>
-              <TwitterIcon />
+            <Link href={data?.audition?.twitter ?? "#"} target="_blank" className="flex items-center gap-4">
+              <Image src={"/svg/twitter.svg"} alt="twitter" width={36} height={36} className="p-[6px] border-2 rounded-lg border-[#414245]" /> <span>Twitter</span>
             </Link>
-            <Link href={data?.audition?.instagram || ""}>
-              <InstagramIcon />
+            <Link href={data?.audition?.instagram ?? "#"} target="_blank" className="flex items-center gap-4">
+              <Image src={"/svg/instagram.svg"} alt="instagram" width={36} height={36} className="p-[6px] border-2 rounded-lg border-[#414245]" /> <span>Instagram</span>
             </Link>
-            <Link href={data?.audition?.linkedin || ""}>
-              <LinkedInIcon />
+            <Link href={data?.audition?.linkedin ?? "#"} target="_blank" className="flex items-center gap-4">
+              <Image src={"/svg/linkedin.svg"} alt="linkedin" width={36} height={36} className="p-[6px] border-2 rounded-lg border-[#414245]" /> <span>Linkedin</span>
             </Link>
-            <Link href={data?.audition?.spotify || ""}>
-              <SpotifyIcon />
+            <Link href={data?.audition?.spotify ?? "#"} target="_blank" className="flex items-center gap-4">
+              <Image src={"/svg/spotify.svg"} alt="spotify" width={36} height={36} className="p-[6px] border-2 rounded-lg border-[#414245]" /> <span>Spotify</span>
             </Link>
           </div>
         </div>
@@ -101,7 +100,7 @@ export default function StartAuditions() {
               placeholder="Audition Date"
               alt="date"
               value={auditionsDate || ""}
-              onChange={(e)=>setAuditionsDate(e.target.value)}
+              onChange={(e) => setAuditionsDate(e.target.value)}
             />
             <select
               name={"hired"}

@@ -6,12 +6,16 @@ interface TextAreaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement
   icon?: string;
   alt?: string;
   secondary?: boolean;
+  label?:string
 }
 
-const CustomTextArea: React.FC<TextAreaProps> = ({ secondary, error, icon, alt, ...props }) => {
+const CustomTextArea: React.FC<TextAreaProps> = ({ label,secondary, error, icon, alt, ...props }) => {
   return (
     <div className="w-full h-fit">
       <div className="relative">
+        {label &&
+        <label>{label}</label>
+        }
         {icon && (
           <Image
             src={icon}
@@ -24,7 +28,7 @@ const CustomTextArea: React.FC<TextAreaProps> = ({ secondary, error, icon, alt, 
         )}
 
         <textarea
-          className={`w-full px-3 py-2 border ${secondary ? "border-secondary" :"border-primary"} !rounded-lg focus:outline-none resize-none
+          className={`w-full px-3 py-2 ${label ? "mt-1.5":""} border ${secondary ? "border-secondary" :"border-primary"} !rounded-lg focus:outline-none resize-none
             ${error ? "border-red-500 focus:ring-red-300" : ""}
             ${icon ? "pl-9" : ""}`}            
           {...props}
