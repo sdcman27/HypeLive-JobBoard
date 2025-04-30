@@ -45,12 +45,11 @@ const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditio
           <div key={audition?.id} className="text-black cursor-pointer max-w-[255px] w-full rounded-xl overflow-hidden shadow-lg" onClick={() => handleSchedule(audition?.jobId, audition?.talentUserId)}>
 
             <Image src={
-              // audition?.talentAvatar 
-              "/png/rosie.png"
+              audition?.talentAvatar 
             } alt="user" width={280} height={140} className="w-full h-[180px] object-cover bg-black" />
             <div className="pb-4 px-4 bg-primary pt-2">
               <div>
-                <h3 className="text-lg font-semibold line-clamp-1 capitalize">{audition?.fullName || "--"}</h3>
+                <h3 className="text-lg font-semibold line-clamp-1 capitalize">{audition?.fullName || "N/A"}</h3>
 
               </div>
 

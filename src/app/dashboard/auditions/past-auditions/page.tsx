@@ -7,13 +7,13 @@ export default function PastAuditions() {
   console.log(data, "past user list");
 
   if (isLoading) {
-    return <div className="text-white">Loading past users...</div>;
+    return <div className="text-white mt-6">Loading past users...</div>;
   }
 
   if (isError || !data || !Array.isArray(data)) {
     console.error("Error in fetching pending users list");
     return (
-      <div className="text-red-500">
+      <div className="text-red-500 mt-6">
         Failed to load past users..!!
       </div>
     );
