@@ -1,7 +1,6 @@
 "use client"
 import CustomInput from "@/components/custom-input/custom-input";
 import CustomTextArea from "@/components/custom-textarea/custom-textarea";
-import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import { useAuditionsDetails, useUpdateAudition } from "@/lib/hooks/useAuditions";
 
 import Image from "next/image";

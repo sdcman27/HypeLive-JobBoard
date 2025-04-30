@@ -2,7 +2,6 @@
 // import { InstagramIcon, LinkedInIcon, SpotifyIcon, TwitterIcon } from "@/app/assets/icons/icons";
 import CustomInput from "@/components/custom-input/custom-input";
 import CustomTextArea from "@/components/custom-textarea/custom-textarea";
-import UserCardUi from "@/components/user-card-ui/userCard-ui";
 import { useAuditionsDetails } from "@/lib/hooks/useAuditions";
 import Image from "next/image";
 import Link from "next/link";
