@@ -21,7 +21,7 @@ const UserListUi : React.FC<userProp> = ({imageUrl,alt,userName,email,gender,cat
         <div className="flex items-center space-x-4 min-w-[200px]">
             <Image
                 src={imageUrl}
-                alt={alt}
+                alt={alt} 
                 width={40}
                 height={40}
                 priority
