@@ -83,6 +83,7 @@ export default async function RootLayout({
             mt-8
             p-4
           "
+          style={{width:"-webkit-fill-available"}}
       >
         <QueryProvider>
           {children}

@@ -23,10 +23,10 @@ export default function Settings() {
                     </div>
                     {activeTab === 1 &&
                         <div className="p-6 grid grid-cols-2 gap-6">
-                            <CustomInput label="First Name" value={"Jason"} secondary />
-                            <CustomInput label="Last Name" value={"Prince"} secondary />
-                            <CustomInput type="number" label="Phone Number" value={77777777} secondary />
-                            <CustomInput label="Email Address" value={"jason.prince@gmail.com"} secondary />
+                            <CustomInput label="First Name" value={"Jason"} secondary readOnly />
+                            <CustomInput label="Last Name" value={"Prince"} secondary readOnly />
+                            <CustomInput type="number" label="Phone Number" value={77777777} readOnly secondary />
+                            <CustomInput label="Email Address" value={"jason.prince@gmail.com"} readOnly secondary />
                             <div>
                                 <label className="block mb-1.5" htmlFor="city">City</label>
                                 <select name="city" id="city" className="h-[52px] !rounded-lg focus:outline-none capitalize w-full px-3 py-2 border-secondary">
