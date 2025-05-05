@@ -12,7 +12,7 @@ export default function Dashboard() {
                     <div className="flex gap-4 overflow-x-scroll pb-4" style={{ scrollbarWidth: "none" }}>
                         {albumsArray?.map((album) => {
                             return (
-                                <Image src={album?.imageUrl} alt="user" width={230} height={120} className="w-[230px] h-[120px] object-contain" />
+                                <Image key={album?.id} src={album?.imageUrl} alt="user" width={230} height={120} className="w-[230px] h-[120px] object-contain" />
                             )
                         })}
                     </div>
