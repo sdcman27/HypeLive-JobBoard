@@ -1,22 +1,27 @@
+import { IHire } from "@/types/ICampaigns";
 import { MoreHorizontal } from "lucide-react";
 import Image from "next/image";
 
 interface ProfileCardProps {
-  name: string;
-  category: string;
-  job: string;
-  date: string;
-  email: string;
-  phone: string;
+  avatar:string,
+  category:string,
+  firstName: string | null,
+  lastName: string | null,
+  username: string,
+  phone:number | string,
+  hiredDate: string,
+  jobName: string
 }
 
 export default function HiresUserCard({
-  name,
+  avatar,
   category,
-  job,
-  date,
-  email,
+  firstName,
+  lastName,
+  username,
   phone,
+  hiredDate,
+  jobName
 }: ProfileCardProps) {
   return (
     <div className="bg-[#2C2D31] rounded-xl p-6 max-w-[380px] min-w-[280px] w-full text-white shadow-md relative">
@@ -28,7 +33,7 @@ export default function HiresUserCard({
       {/* Profile */}
       <div className="flex items-center space-x-4 mb-2">
         <Image
-          src="/dummy-user.avif"
+          src={avatar || "/dummy-user.avif"}
           alt="avatar"
           className="w-12 h-12 rounded-full object-cover"
           width={32}
@@ -36,8 +41,8 @@ export default function HiresUserCard({
         />
       </div>
         <div>
-          <h2 className="text-lg font-semibold">{name}</h2>
-          <p className="text-sm text-gray-400 mt-1">{category}</p>
+          <h2 className="text-lg font-semibold capitalize">{firstName || "N/A"} {lastName || ""}</h2>
+          <p className="text-sm text-gray-400 mt-1">{category || "N/A"}</p>
         </div>
 
       {/* Job Info */}
@@ -47,8 +52,8 @@ export default function HiresUserCard({
           <span>Hired Date</span>
         </div>
         <div className="flex justify-between font-semibold text-primary text-sm">
-          <span>{job}</span>
-          <span>{date}</span>
+          <span>{jobName || "N/A"}</span>
+          <span>{hiredDate || "N/A"}</span>
         </div>
       </div>
 
@@ -56,12 +61,12 @@ export default function HiresUserCard({
       <div className="text-sm space-y-2 mt-2">
         <div className="flex items-center space-x-2">
           <Image src={"/svg/mail.svg"} alt="mail" width={18} height={18} />
-          <span>{email}</span>
+          <span>{username || "N/A"}</span>
         </div>
         <div className="flex items-center space-x-2">
         <Image src={"/svg/phone.svg"} alt="mail" width={18} height={18} />
 
-          <span>{phone}</span>
+          <span>{phone || "N/A"}</span>
         </div>
       </div>
     </div>

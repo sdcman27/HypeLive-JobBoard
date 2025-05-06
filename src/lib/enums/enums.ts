@@ -19,3 +19,9 @@ export enum QueryKeys {
 export enum MutationKeys {
     UPDATE_AUDITION = "update-audition",
 }
+export enum QueryKeys {
+    CAMPAIGNS_HIRED_LIST = "campaignsHiredList",
+}
+export enum QueryKeys {
+    HIRED_USER_DETAILS = "hiredUserDetails"
+}
