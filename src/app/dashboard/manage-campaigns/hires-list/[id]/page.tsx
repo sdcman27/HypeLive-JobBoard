@@ -1,16 +1,12 @@
 // "use client"
 import HireUserProfile from "./clientPage";
-interface Props {
-    params: {
-        id: string;
-    };
-}
-export default async function ProfileDetails({ params }: Props) {
-    const id = (await params).id
+type Param = Promise<{id:string}>
+export default async function ProfileDetails({ params }: {params : Param}) {
+    const userId = (await params).id
   
     return (
        <>
-        <HireUserProfile userId={id} />
+        <HireUserProfile userId={userId} />
        </>
     )
 }
