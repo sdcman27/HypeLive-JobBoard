@@ -6,10 +6,11 @@ interface Props {
     };
 }
 export default async function ProfileDetails({ params }: Props) {
+    const id = (await params).id
   
     return (
        <>
-        <HireUserProfile userId={params.id} />
+        <HireUserProfile userId={id} />
        </>
     )
 }
