@@ -1,6 +1,7 @@
-import { useQuery } from "@tanstack/react-query"
+import { useMutation, useQuery } from "@tanstack/react-query"
 import { QueryKeys } from "../enums/enums"
-import { fetchHiredList, fetchHiredUserDetails } from "../api/campaignsAction"
+import { createJob, fetchHiredList, fetchHiredUserDetails, ICreateJobPayload } from "../api/campaignsAction"
+import { IJobResponse } from "@/types/ICampaigns"
 
 export const useHiredList = () =>{
     return useQuery({
@@ -15,5 +16,11 @@ export const useHiredUserDetails = (id: string) => {
       queryFn: () => fetchHiredUserDetails(id),
       enabled: Boolean(id),
       retry: 1,
+    });
+  };
+
+  export const useCreateJob = () => {
+    return useMutation<IJobResponse | null, Error, ICreateJobPayload>({
+      mutationFn: (payload) => createJob(payload),
     });
   };

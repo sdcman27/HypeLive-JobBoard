@@ -14,7 +14,7 @@ export default function Dashboard() {
                             return (
                                 <Image key={album?.id} src={album?.imageUrl} alt="user" width={230} height={120} className="w-[230px] h-[120px] object-contain" />
                             )
-                        })}
+                        })} 
                     </div>
                 </div>
                 <h2 className="text-primary font-semibold tracking-wider mb-2">Over View</h2>

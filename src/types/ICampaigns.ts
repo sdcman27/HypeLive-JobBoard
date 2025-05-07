@@ -35,4 +35,18 @@ export interface IHire {
       notesFromLatestCall: string;
 
   }
-  
+  export interface IJobResponse {
+    id: string;
+    recruiterId: string;
+    title: string;
+    summary: string;
+    description: string | null;
+    type: string; // "job"
+    jobDuration: string;
+    budgetType: string;
+    minHourlyRate: string;  // Note: API returns these as strings
+    maxHourlyRate: string;
+    createdAt: string;
+    updatedAt: string;
+    isActive: boolean;
+  }
