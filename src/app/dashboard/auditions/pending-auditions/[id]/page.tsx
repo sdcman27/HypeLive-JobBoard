@@ -40,7 +40,7 @@ export default function StartAuditions() {
           hired: hiredStatus === "hired",
           notes: notes || "",
           //   scheduledAt: auditionsDate || "",
-          status: hiredStatus === "hired" ? "completed" : "pending"
+          status: hiredStatus === "hired" ? "confirmed" : "pending"
         },
       },
       {

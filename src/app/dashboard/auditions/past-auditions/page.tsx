@@ -27,30 +27,6 @@ export default function PastAuditions() {
           <AuditionsList
             auditions={data}
             pastAuditions />
-{/* 
-          <div className="flex flex-wrap gap-6">
-            {data?.map((pastUser) => {
-              return (
-                <>
-                  <Link
-                    href={`/dashboard/auditions/past-auditions/${pastUser?.id}`}
-                    key={pastUser?.id}
-                    className="text-black max-w-[280px] w-full rounded-xl overflow-hidden shadow-lg">
-                    <Image src={pastUser?.talentAvatar} alt="user" width={280} height={140} className="w-full h-[250px] object-cover bg-black" />
-                    <div className="pb-6 px-4 bg-primary pt-4">
-                      <div>
-                        <h3 className="text-lg font-semibold">{pastUser.fullName || "--"}</h3>
-                        
-                      </div>
-                      
-                    </div>
-                  </Link>
-                </>
-              )
-            })}
-          </div> */}
-
-
         </div>
       </div>
     </section>

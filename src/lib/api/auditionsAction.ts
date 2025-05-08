@@ -37,5 +37,5 @@ interface UpdateAuditionPayload {
     payload: UpdateAuditionPayload
   ): Promise<IAudition> => {
     const response = await axiosInstance.patch(`/talenthub/auditions/${callId}`, payload);
-    return response.data;
+    return response.data.audition;
   };

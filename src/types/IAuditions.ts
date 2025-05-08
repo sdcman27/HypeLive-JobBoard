@@ -15,6 +15,7 @@ export interface IAuditionsList {
     talentAvatar: string;
     campaignName: string;
     talentCategory: string;
+    phoneNumber : string
   }
   export interface IAudition {
     audition: {
