@@ -1,7 +1,7 @@
 "use client";
 
-import AuditionsList from "@/components/auditions-list/auditions-list";
-import EventCalendar from "@/components/event-calender/event-calender";
+// import AuditionsList from "@/components/auditions-list/auditions-list";
+// import EventCalendar from "@/components/event-calender/event-calender";
 import PendingAuditionsList from "@/components/pending-audition-list/pending-audition-list";
 import { useAuditionsPendingList } from "@/lib/hooks/useAuditions";
 
