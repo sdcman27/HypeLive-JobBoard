@@ -27,7 +27,7 @@ export default function Auditions() {
         <p>📅 Thursday, April 17 – All day</p>
         <p>🔁 Does not repeat</p>
         <p>🔕 Auto-decline meetings</p>
-        <p>📨 Message: I'm currently out of the office.</p>
+        <p>📨 Message: I&apos;m currently out of the office.</p>
       </div>
     ),
     "Task": (
