@@ -45,3 +45,22 @@ export interface IUserSearch extends IUser {
   following_count: string,
   post_count: string
 };
+
+
+export interface IUserProfile {
+  userId: string;
+  username: string;
+  avatar: string;
+  firstName: string;
+  lastName: string;
+  followers: number;
+  location: string;
+  instagram: string;
+  twitter: string;
+  linkedin: string;
+  spotify: string;
+  bio: string;
+  category: string;
+  gender: string;
+  talentHubPost: string | null;
+}

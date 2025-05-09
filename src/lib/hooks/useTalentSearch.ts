@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchTalentHubUsersDetails, fetchTalentHubUsersList, fetchTalentSearchCategory } from "../api/talentSearch";
+import { fetchTalentHubUsersDetails, fetchTalentHubUsersList, fetchTalentProfile, fetchTalentSearchCategory } from "../api/talentSearch";
 import { QueryKeys } from "../enums/enums";
 import { TalentHubSearchFilters } from "@/types/ISearch";
 
@@ -26,4 +26,12 @@ export const useTalentHubCategory = () => {
         queryFn: () => fetchTalentSearchCategory(),        
         retry: 1, 
       });
+};
+
+export const useTalentHubMyProfile = () => {
+  return useQuery({
+    queryKey: [QueryKeys.TALENT_HUB_MY_PROFILE],
+    queryFn: fetchTalentProfile,
+    retry: 1,
+  });
 };

@@ -1,6 +1,31 @@
+import { ICoWorkerResponse } from "@/types/ISettings";
 import Image from "next/image";
+import React from "react";
 
-export default function CoWorkerTable() {
+interface coWorkerProp {
+    coWorkersData: ICoWorkerResponse[] | []
+}
+
+export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
+
+    const [currentPage, setCurrentPage] = React.useState(1);
+    const itemsPerPage = 4;
+
+    const totalPages = Math.ceil(coWorkersData.length / itemsPerPage);
+
+    const paginatedData = coWorkersData.slice(
+        (currentPage - 1) * itemsPerPage,
+        currentPage * itemsPerPage
+    );
+
+    const goToNextPage = () => {
+        if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    };
+
+    const goToPrevPage = () => {
+        if (currentPage > 1) setCurrentPage(currentPage - 1);
+    };
+
 
 
     return (
@@ -29,58 +54,89 @@ export default function CoWorkerTable() {
                         <tr>
                             <th className="p-3 text-left"><input type="checkbox" /></th>
                             <th className="p-3 text-left">Name</th>
-                            <th className="p-3 text-left">Email</th>
+                            {/* <th className="p-3 text-left">Email</th> */}
                             <th className="p-3 text-left">Category</th>
                             <th className="p-3 text-left">Status</th>
                             <th className="p-3 text-left">Action</th>
                         </tr>
                     </thead>
                     <tbody>
-                        {rows.map((row) => (
-                            <tr key={row.id} className="border border-secondary mr-6">
-                                <td className="p-3 border-l"><input type="checkbox" /></td>
-                                <td className="p-3 flex items-center gap-2 mr-6">
-                                    <img src="https://i.pravatar.cc/40?img=3" alt="avatar" className="w-8 h-8 rounded-full" />
-                                    <span className="whitespace-nowrap">{row.name}</span>
-                                </td>
-                                <td className="p-3">{row.email}</td>
-                                <td className="p-3 whitespace-nowrap">{row.category}</td>
-                                <td className="p-3">
-                                    <span
-                                        className={`px-3 py-1 rounded-full w-22 text-center block text-sm ${row.status === "Pending"
-                                                ? "bg-[#625a3c] text-[#e1c258]"
-                                                : "bg-[#6b3032] text-[#ff3636]"
-                                            }`}
-                                    >
-                                        {row.status}
-                                    </span>
-                                </td>
-                                <td className="p-3 flex items-center gap-2 block w-28">
-                                    <button className="cursor-pointer flex-none">
-                                        <Image src={"/svg/eye.svg"} alt="eye" width={24} height={24} />
-                                    </button>
-                                    <button className="cursor-pointer flex-none">
-                                        <Image src={"/svg/edit.svg"} alt="dit" width={24} height={24} />
+                        {paginatedData?.length > 0 ?
 
-                                    </button>
-                                    <button className="cursor-pointer flex-none">
-                                        <Image src={"/svg/delete.svg"} alt="delete" width={24} height={24} />
+                            <>
+                                {paginatedData?.map((row) => (
+                                    <tr key={row.userId} className="border border-secondary mr-6">
+                                        <td className="p-3 border-l"><input type="checkbox" /></td>
+                                        <td className="p-3 flex items-center gap-2 mr-6">
+                                            <img src={row?.avatar || "/dummy-user.avif"} alt="avatar" className="w-8 h-8 rounded-full" />
+                                            <span className="whitespace-nowrap">{row?.name}</span>
+                                        </td>
+                                        {/* <td className="p-3">{row.email}</td> */}
+                                        <td className="p-3 whitespace-nowrap">{row?.category}</td>
+                                        <td className="p-3">
+                                            <span
+                                                className={`px-3 py-1 rounded-full w-22 text-center border block text-sm ${row?.status === "Pending"
+                                                    ? "bg-[#625a3c] text-[#e1c258] border-[#e1c258]"
+                                                    : "bg-[#2e4239] text-[#1bff7a] border-[#1bff7a]"
+                                                    }`}
+                                            >
+                                                {row?.status}
+                                            </span>
+                                        </td>
+                                        <td className="p-3 flex items-center gap-2 block w-28">
+                                            <button className="cursor-pointer flex-none">
+                                                <Image src={"/svg/eye.svg"} alt="eye" width={24} height={24} />
+                                            </button>
+                                            <button className="cursor-pointer flex-none">
+                                                <Image src={"/svg/edit.svg"} alt="dit" width={24} height={24} />
 
-                                    </button>
-                                </td>
-                            </tr>
-                        ))}
+                                            </button>
+                                            <button className="cursor-pointer flex-none">
+                                                <Image src={"/svg/delete.svg"} alt="delete" width={24} height={24} />
+
+                                            </button>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </> : (
+                                <tr>
+                                    <td colSpan={5} className="text-center p-4">
+                                        No data
+                                    </td>
+                                </tr>
+                            )
+                        }
                     </tbody>
                 </table>
+            </div>
+            <div className="flex justify-between items-center mt-4">
+                <p className="text-sm">
+                    Page <span className="font-semibold">{currentPage}</span> of{" "}
+                    <span className="font-semibold">{totalPages}</span>
+                </p>
+                <div className="flex gap-2">
+                    <button
+                        onClick={goToPrevPage}
+                        disabled={currentPage === 1}
+                        className={`px-4 py-1.5 border border-[#434141] rounded-lg bg-[#232428] ${currentPage === 1
+                                ? "opacity-50 cursor-not-allowed"
+                                : "hover:bg-secondary-dark cursor-pointer"
+                            }`}
+                    >
+                        Previous
+                    </button>
+                    <button
+                        onClick={goToNextPage}
+                        disabled={currentPage === totalPages}
+                        className={`px-4 py-1.5 border border-[#434141] rounded-lg bg-[#232428] ${currentPage === totalPages
+                                ? "opacity-50 cursor-not-allowed"
+                                : "hover:bg-secondary-dark cursor-pointer"
+                            }`}
+                    >
+                        Next
+                    </button>
+                </div>
             </div>
         </div>
     );
 }
-const rows = [
-    { id: 1, name: "Gabriel Banks", email: "gabrielbanks@gmail.com", category: "Dance Hop", status: "Pending" },
-    { id: 2, name: "Gabriel Banks", email: "gabrielbanks@gmail.com", category: "Dance Hop", status: "Reject" },
-    { id: 3, name: "Gabriel Banks", email: "gabrielbanks@gmail.com", category: "Dance Hop", status: "Pending" },
-    { id: 4, name: "Gabriel Banks", email: "gabrielbanks@gmail.com", category: "Dance Hop", status: "Reject" },
-    { id: 5, name: "Gabriel Banks", email: "gabrielbanks@gmail.com", category: "Dance Hop", status: "Pending" },
-    { id: 6, name: "Gabriel Banks", email: "gabrielbanks@gmail.com", category: "Dance Hop", status: "Reject" },
-];

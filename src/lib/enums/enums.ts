@@ -23,5 +23,7 @@ export enum QueryKeys {
     CAMPAIGNS_HIRED_LIST = "campaignsHiredList",
 }
 export enum QueryKeys {
-    HIRED_USER_DETAILS = "hiredUserDetails"
+    HIRED_USER_DETAILS = "hiredUserDetails",
+    TALENT_HUB_MY_PROFILE = "TALENT_HUB_MY_PROFILE",
+    TALENT_HUB_CO_WORKERS= "talentHubCoWorkers"
 }

@@ -2,6 +2,8 @@
 "use server"
 import { ITalentSearchProfile, IUsersList, TalentCategoryList, TalentHubSearchFilters } from "@/types/ISearch";
 import { axiosInstance } from "../supabase/fetch/axios";
+import { IUserProfile } from "@/types/IUser";
+import axios from "axios";
 
 
 // export const fetchTalentHubUsersList = async (viewType: string) : Promise<IUsersList> => {
@@ -34,4 +36,27 @@ export const fetchTalentSearchCategory = async () : Promise<TalentCategoryList> 
     const response = await axiosInstance.get(`/talenthub/categories`);
     // console.log(response.data,"dataaaaa"); 
     return response.data; 
+};
+
+
+// for logged in user profile
+export const fetchTalentProfile = async (): Promise<IUserProfile | null> => {
+  try {
+    const response = await axiosInstance.get("/talenthub/me");
+
+    if (!response.data?.userId) {
+      throw new Error("Invalid profile data received.");
+    }
+
+    return response.data;
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      console.error("Axios Error:", error.response?.data || error.message);
+    } else if (error instanceof Error) {
+      console.error("General Error:", error.message);
+    } else {
+      console.error("Unknown error occurred.");
+    }
+    return null;
+  }
 };
