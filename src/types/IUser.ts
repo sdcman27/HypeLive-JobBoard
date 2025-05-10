@@ -64,3 +64,14 @@ export interface IUserProfile {
   gender: string;
   talentHubPost: string | null;
 }
+export interface IUserEditProfile {
+  id: string;
+  userId: string;
+  phoneCountryCode: string;
+  phoneNumber: string;
+  category: string;
+  gender: string;
+  bio: string;
+  createdAt: string;
+  updatedAt: string;
+}

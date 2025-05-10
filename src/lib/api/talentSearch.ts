@@ -2,7 +2,7 @@
 "use server"
 import { ITalentSearchProfile, IUsersList, TalentCategoryList, TalentHubSearchFilters } from "@/types/ISearch";
 import { axiosInstance } from "../supabase/fetch/axios";
-import { IUserProfile } from "@/types/IUser";
+import { IUserEditProfile, IUserProfile } from "@/types/IUser";
 import axios from "axios";
 
 
@@ -12,9 +12,9 @@ import axios from "axios";
 //     return response?.data; 
 // };
 export const fetchTalentHubUsersList = async (
-    filters: TalentHubSearchFilters ={} 
-  ): Promise<IUsersList> => { 
-    const cleanFilters: Partial<Record<keyof TalentHubSearchFilters, string | number>> = {};
+  filters: TalentHubSearchFilters = {}
+): Promise<IUsersList> => {
+  const cleanFilters: Partial<Record<keyof TalentHubSearchFilters, string | number>> = {};
 
   Object.entries(filters || {}).forEach(([key, value]) => {
     if (value !== undefined && value !== '') {
@@ -25,17 +25,17 @@ export const fetchTalentHubUsersList = async (
   const response = await axiosInstance.get('/talenthub/search', {
     params: cleanFilters,
   });
-    return response.data;
-  };
-export const fetchTalentHubUsersDetails = async (userId: string) : Promise<ITalentSearchProfile> => {
-    const response = await axiosInstance.get(`/talenthub/details/${userId}`);
-    // console.log(response.data,"dataaaaa"); 
-    return response.data; 
+  return response.data;
 };
-export const fetchTalentSearchCategory = async () : Promise<TalentCategoryList> => {
-    const response = await axiosInstance.get(`/talenthub/categories`);
-    // console.log(response.data,"dataaaaa"); 
-    return response.data; 
+export const fetchTalentHubUsersDetails = async (userId: string): Promise<ITalentSearchProfile> => {
+  const response = await axiosInstance.get(`/talenthub/details/${userId}`);
+  // console.log(response.data,"dataaaaa"); 
+  return response.data;
+};
+export const fetchTalentSearchCategory = async (): Promise<TalentCategoryList> => {
+  const response = await axiosInstance.get(`/talenthub/categories`);
+  // console.log(response.data,"dataaaaa"); 
+  return response.data;
 };
 
 
@@ -60,3 +60,33 @@ export const fetchTalentProfile = async (): Promise<IUserProfile | null> => {
     return null;
   }
 };
+
+// for edit my user profile:
+export interface IUpdateTalentProfilePayload {
+  gender?: string;
+  bio?: string;
+  category?: string;
+}
+
+export const updateTalentProfile = async (
+  payload: IUpdateTalentProfilePayload
+): Promise<IUserEditProfile | null> => {
+  try {
+    const response = await axiosInstance.patch("/talenthub/profile", payload);
+
+    if (!response.data?.userId) {
+      throw new Error("Invalid update response.");
+    }
+
+    return response.data;
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      console.error("Axios Error:", error.response?.data || error.message);
+    } else if (error instanceof Error) {
+      console.error("General Error:", error.message);
+    } else {
+      console.error("Unknown error occurred.");
+    }
+    return null;
+  }
+}

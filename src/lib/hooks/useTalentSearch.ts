@@ -1,7 +1,8 @@
-import { useQuery } from "@tanstack/react-query";
-import { fetchTalentHubUsersDetails, fetchTalentHubUsersList, fetchTalentProfile, fetchTalentSearchCategory } from "../api/talentSearch";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { fetchTalentHubUsersDetails, fetchTalentHubUsersList, fetchTalentProfile, fetchTalentSearchCategory, IUpdateTalentProfilePayload, updateTalentProfile } from "../api/talentSearch";
 import { QueryKeys } from "../enums/enums";
 import { TalentHubSearchFilters } from "@/types/ISearch";
+import { IUserEditProfile } from "@/types/IUser";
 
 
 export const useTalentHubUsersList = (filters: TalentHubSearchFilters) => {
@@ -33,5 +34,11 @@ export const useTalentHubMyProfile = () => {
     queryKey: [QueryKeys.TALENT_HUB_MY_PROFILE],
     queryFn: fetchTalentProfile,
     retry: 1,
+  });
+};
+
+export const useUpdateTalentHubProfile = () => {
+  return useMutation<IUserEditProfile | null, unknown, IUpdateTalentProfilePayload>({
+    mutationFn: updateTalentProfile,
   });
 };

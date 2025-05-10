@@ -28,7 +28,7 @@ export default function Settings() {
             <div className="mt-4 text-red-600">Something went wrong while fetching your co-workers details. Please try again later.</div>
         );
     }
-    // console.log(coWorkers,"co")
+    console.log(coWorkers,"co")
     return (
         <div className="mt-4">
             <h1 className="text-xl">Settings</h1>
