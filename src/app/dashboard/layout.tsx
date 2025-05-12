@@ -55,7 +55,7 @@ export default async function RootLayout({
       <aside
         className="
             fixed 
-            top-16 
+            top-8 
             mt-2
             bottom-0 
             left-0  bg-black
@@ -73,7 +73,7 @@ export default async function RootLayout({
       <main
         className="
             flex-grow 
-            ml-20
+            ml-16
             mr-4
             md:ml-60
             w-full 

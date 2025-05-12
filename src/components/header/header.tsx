@@ -20,7 +20,7 @@ export default async function Header() {
 
     console.log(usersList, "users lelo")
     return (
-        <div className="py-2 px-4 flex items-center justify-between z-[99] bg-black">
+        <div className="py-2 px-4 flex items-center justify-between z-[99] bg-black gap-4">
             <div>
                 <Image src="/svg/Hype-Live.svg" alt="logo" width={150} height={45} />
             </div>

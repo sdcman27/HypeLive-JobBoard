@@ -25,7 +25,7 @@ const SearchUsersGlobal: React.FC<SearchUsersGlobalProps> = ({ Userslist }) => {
     console.log(Userslist, "list")
     return (
         <div className="relative">
-            <div className="border border-primary rounded-lg flex justify-between h-fit items-center overflow-hidden py-1.5 pr-4 pl-1 bg-[#292720]">
+            <div className="border border-primary rounded-lg flex justify-between h-fit items-center overflow-hidden py-1.5 pr-4 pl-1 bg-[#292720] w-full">
                 {/* <Search size={30} className="px-1 py-2 border-r border-primary !rounded-none !border-l-0 !border-t-0 !border-b-0" /> */}
                 <input type="search" onChange={(e) => setSearchTerm(e.target.value)} value={searchTerm} placeholder="Search..." className="focus-visible:outline-none focus:border-0 px-2" />
                 {/* <Mic size={30} className="px-1 py-2 border-l border-primary !rounded-none !border-r-0 !border-t-0 !border-b-0" /> */}

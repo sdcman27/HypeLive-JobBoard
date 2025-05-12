@@ -35,21 +35,21 @@ const Sidebar = () => {
           />
         ))}
       </div>
-      <div className="px-4 bg-[#E1C258] px-4 rounded-xl mx-4 text-black font-semibold py-4">
-        <Link href={""} className="flex items-center justify-between mb-3">
-        <div>
-          <Image src={"/svg/privacy.svg"} alt="privacy" width={20} height={20} className="inline-block mr-2" />
-          <span className="relative top-[1.5px]">Privacy</span>
+      <div className="sm:px-4 px-1 bg-[#E1C258] rounded-xl mx-4 text-black font-semibold py-4">
+        <Link href={""} className="flex items-center md:justify-between justify-center mb-3">
+          <div className="md:flex">
+            <Image src={"/svg/privacy.svg"} alt="privacy" width={20} height={20} className="inline-block mr-2 w-full" />
+            <span className="relative top-[1.5px] md:block hidden">Privacy</span>
           </div>
-          <Image src={"/svg/right-arrow.svg"} alt="right-arrow" width={20} height={20} className="inline-block ml-2" />
+          <Image src={"/svg/right-arrow.svg"} alt="right-arrow" width={20} height={20} className="md:inline-block hidden ml-2" />
 
         </Link>
-        <Link href={""} className="flex items-center justify-between mb-3">
-          <div>
-            <Image src={"/svg/terms.svg"} alt="terms" width={20} height={20} className="inline-block mr-2" />
-            <span className="relative top-[1.5px]">Terms</span>
+        <Link href={""} className="flex items-center md:justify-between justify-center mb-3">
+          <div className="md:flex">
+            <Image src={"/svg/terms.svg"} alt="terms" width={20} height={20} className="inline-block mr-2 w-full" />
+            <span className="relative top-[1.5px] md:block hidden">Terms</span>
           </div>
-          <Image src={"/svg/right-arrow.svg"} alt="right-arrow" width={20} height={20} className="inline-block ml-2" />
+          <Image src={"/svg/right-arrow.svg"} alt="right-arrow" width={20} height={20} className="md:inline-block hidden ml-2" />
         </Link>
 
       </div>

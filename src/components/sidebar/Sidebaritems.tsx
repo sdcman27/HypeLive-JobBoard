@@ -31,11 +31,11 @@ const SidebarItem: React.FC<SidebarItemProps> = ({
         {/* <Image src={Icon.src} height={36} width={36} className="w-6 h-6 text-[#8C734A] " alt={label} /> */}
       </span>
 
-      <div className="hidden md:flex items-center space-x-2">
+      <div className=" md:flex items-center space-x-2">
         <Icon className={`w-6 h-6 `} />
 
         {/* <Image src={Icon.src} className="w-7 h-7"  height={36} width={36} alt={label}/> */}
-        <span className="text-md">{label}</span>
+        <span className="text-md md:block hidden">{label}</span>
       </div>
     </Link>
   );
