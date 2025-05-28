@@ -1,11 +1,11 @@
 "use server"
-import { ICoWorkerResponse } from "@/types/ISettings";
+import { IAddCoWorkerResponse, ICoWorkerResponse, IDashboardCountsResponse } from "@/types/ISettings";
 import { axiosInstance } from "../supabase/fetch/axios";
 import axios from "axios";
 
 export const fetchCoWorkers = async (): Promise<ICoWorkerResponse[] | null> => {
   try {
-    const response = await axiosInstance.get("/talenthub/co-workers");
+    const response = await axiosInstance.get("/talenthub/coworkers");
 
     if (!Array.isArray(response.data)) {
       throw new Error("Invalid co-workers data received.");
@@ -19,6 +19,53 @@ export const fetchCoWorkers = async (): Promise<ICoWorkerResponse[] | null> => {
       console.error("General Error:", error.message);
     } else {
       console.error("Unknown error occurred.");
+    }
+    return null;
+  }
+};
+export const fetchDashboardCounts = async (): Promise<IDashboardCountsResponse | null> => {
+  try {
+    const response = await axiosInstance.get("/talenthub/dashboard/counts");
+
+    if (!response.data || typeof response.data !== "object") {
+      throw new Error("Invalid dashboard counts data received.");
+    }
+
+    return response.data; // ✅ Expected to be pure JSON without metadata
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      console.error("Axios Error:", error.response?.data || error.message);
+    } else if (error instanceof Error) {
+      console.error("General Error:", error.message);
+    } else {
+      console.error("Unknown error occurred.");
+    }
+    return null;
+  }
+};
+
+export interface IAddCoWorkerPayload {
+  coWorkerUserId: string;
+  category: string;
+}
+export const addCoWorker = async (
+  data: IAddCoWorkerPayload
+): Promise<IAddCoWorkerResponse | null> => {
+  try {
+    const response = await axiosInstance.post("/talenthub/coworkers", data);
+
+    if (!response.data || typeof response.data !== "object") {
+      throw new Error("Invalid response received from addCoWorker API.");
+    }
+
+    return response.data;
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      console.error("Axios Error:", error.response?.data || error.message);
+    } else if (error instanceof Error) {
+      console.error("General Error:", error.message);
+    } else {
+      console.error("Unknown error occurred while adding co-worker.");
     }
     return null;
   }

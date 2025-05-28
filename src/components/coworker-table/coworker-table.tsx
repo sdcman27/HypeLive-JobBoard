@@ -1,30 +1,34 @@
 import { ICoWorkerResponse } from "@/types/ISettings";
 import Image from "next/image";
 import React from "react";
+import AddCoWorkerModal from "../add-coworker/AddCoWorkerModal";
 
 interface coWorkerProp {
     coWorkersData: ICoWorkerResponse[] | []
 }
 
 export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
+    
+    console.log(coWorkersData,"coWorkersData")
+    const [isModalOpen, setIsModalOpen] = React.useState(false);
 
-    const [currentPage, setCurrentPage] = React.useState(1);
-    const itemsPerPage = 4;
+    // const [currentPage, setCurrentPage] = React.useState(1);
+    // const itemsPerPage = 4;
 
-    const totalPages = Math.ceil(coWorkersData.length / itemsPerPage);
+    // const totalPages = Math.ceil(coWorkersData.length / itemsPerPage);
 
-    const paginatedData = coWorkersData.slice(
-        (currentPage - 1) * itemsPerPage,
-        currentPage * itemsPerPage
-    );
+    // const paginatedData = coWorkersData.slice(
+    //     (currentPage - 1) * itemsPerPage,
+    //     currentPage * itemsPerPage
+    // );
 
-    const goToNextPage = () => {
-        if (currentPage < totalPages) setCurrentPage(currentPage + 1);
-    };
+    // const goToNextPage = () => {
+    //     if (currentPage < totalPages) setCurrentPage(currentPage + 1);
+    // };
 
-    const goToPrevPage = () => {
-        if (currentPage > 1) setCurrentPage(currentPage - 1);
-    };
+    // const goToPrevPage = () => {
+    //     if (currentPage > 1) setCurrentPage(currentPage - 1);
+    // };
 
 
 
@@ -40,7 +44,7 @@ export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
                     />
 
                 </div>
-                <button className="bg-primary px-4 py-2 rounded-lg font-semibold flex items-center gap-2 cursor-pointer text-black whitespace-nowrap">
+                <button onClick={() => setIsModalOpen(true)} className="bg-primary px-4 py-2 rounded-lg font-semibold flex items-center gap-2 cursor-pointer text-black whitespace-nowrap">
                     <span>
                         <Image src={"/svg/add.svg"} alt="add" width={24} height={24} />
                     </span> Add Co-Worker
@@ -61,11 +65,11 @@ export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
                         </tr>
                     </thead>
                     <tbody>
-                        {paginatedData?.length > 0 ?
+                        {coWorkersData?.length > 0 ?
 
                             <>
-                                {paginatedData?.map((row) => (
-                                    <tr key={row.userId} className="border border-secondary mr-6">
+                                {coWorkersData?.map((row) => (
+                                    <tr key={row?.id} className="border border-secondary mr-6">
                                         <td className="p-3 border-l"><input type="checkbox" /></td>
                                         <td className="p-3 flex items-center gap-2 mr-6">
                                             <img src={row?.avatar || "/dummy-user.avif"} alt="avatar" className="w-8 h-8 rounded-full" />
@@ -109,7 +113,7 @@ export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
                     </tbody>
                 </table>
             </div>
-            <div className="flex justify-between items-center mt-4">
+            {/* <div className="flex justify-between items-center mt-4">
                 <p className="text-sm">
                     Page <span className="font-semibold">{currentPage}</span> of{" "}
                     <span className="font-semibold">{totalPages}</span>
@@ -119,8 +123,8 @@ export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
                         onClick={goToPrevPage}
                         disabled={currentPage === 1}
                         className={`px-4 py-1.5 border border-[#434141] rounded-lg bg-[#232428] ${currentPage === 1
-                                ? "opacity-50 cursor-not-allowed"
-                                : "hover:bg-secondary-dark cursor-pointer"
+                            ? "opacity-50 cursor-not-allowed"
+                            : "hover:bg-secondary-dark cursor-pointer"
                             }`}
                     >
                         Previous
@@ -129,14 +133,15 @@ export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
                         onClick={goToNextPage}
                         disabled={currentPage === totalPages}
                         className={`px-4 py-1.5 border border-[#434141] rounded-lg bg-[#232428] ${currentPage === totalPages
-                                ? "opacity-50 cursor-not-allowed"
-                                : "hover:bg-secondary-dark cursor-pointer"
+                            ? "opacity-50 cursor-not-allowed"
+                            : "hover:bg-secondary-dark cursor-pointer"
                             }`}
                     >
                         Next
                     </button>
                 </div>
-            </div>
+            </div> */}
+            <AddCoWorkerModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
         </div>
     );
 }

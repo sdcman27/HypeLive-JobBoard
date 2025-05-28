@@ -33,7 +33,7 @@ export default function Settings() {
         <div className="mt-4">
             <h1 className="text-xl">Settings</h1>
             <section className="bg-[#232428] p-6 mt-4 rounded-xl lg:flex gap-6">
-                <SettingProfileCard avatar={data?.avatar} firstName={data?.firstName} lastName={data?.lastName} category={data?.category} />
+                <SettingProfileCard />
                 <div className="w-full bg-[#2C2D31] rounded-xl lg:mt-0 mt-6">
                     <div className="flex justify-between w-full px-6 border-b border-[#414245] font-semibold text-sm">
                         {tabsCollection?.map((tab) => {

@@ -1,11 +1,30 @@
-import { useQuery } from "@tanstack/react-query";
-import { fetchCoWorkers } from "../api/settingsAction";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { addCoWorker, fetchCoWorkers, fetchDashboardCounts } from "../api/settingsAction";
 import { QueryKeys } from "../enums/enums";
+import { toast } from "react-toastify";
 
 export const useTalentHubCoWorkers = () => {
   return useQuery({
     queryKey: [QueryKeys.TALENT_HUB_CO_WORKERS],
     queryFn: fetchCoWorkers,
     retry: 1,
+  });
+};
+export const useTalentHubDashboardCounts = () =>{
+  return useQuery({
+    queryKey: [QueryKeys.TALENT_HUB_DASHBOARD_COUNTS],
+    queryFn: fetchDashboardCounts,
+    retry: 1,
+  })
+}
+export const useAddCoWorker = () => {
+  return useMutation({
+    mutationFn: addCoWorker,
+    onSuccess: () => {
+      toast.success("Co-worker successfully added.");
+    },
+    onError: () => {
+      toast.error("Failed to add co-worker. Please try again.");
+    },
   });
 };
