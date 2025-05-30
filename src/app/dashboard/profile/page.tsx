@@ -74,7 +74,7 @@ export default function Profile() {
             </div>
         );
     }
-    if (isError || !data) {
+    if (isError) {
         return (
             <div className="mt-4 text-red-600">Something went wrong while fetching your profile. Please try again later.</div>
         );

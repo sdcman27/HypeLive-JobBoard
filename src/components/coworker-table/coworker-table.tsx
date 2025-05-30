@@ -2,15 +2,42 @@ import { ICoWorkerResponse } from "@/types/ISettings";
 import Image from "next/image";
 import React from "react";
 import AddCoWorkerModal from "../add-coworker/AddCoWorkerModal";
+import { useDeleteCoworker } from "@/lib/hooks/useSettings";
+import DeleteConfirmationModal from "../delete-coworker-modal/DeleteConfirmationModal";
+import { useQueryClient } from "@tanstack/react-query";
+import { QueryKeys } from "@/lib/enums/enums";
 
 interface coWorkerProp {
     coWorkersData: ICoWorkerResponse[] | []
 }
 
 export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
-    
-    console.log(coWorkersData,"coWorkersData")
+
     const [isModalOpen, setIsModalOpen] = React.useState(false);
+    const [isDeleteModalOpen, setIsDeleteModalOpen] = React.useState(false);
+    const [selectedCoworkerId, setSelectedCoworkerId] = React.useState<string | null>(null);
+    const deleteMutation = useDeleteCoworker();
+    const queryClient = useQueryClient();
+
+    console.log(coWorkersData, "coWorkersData")
+
+    const handleDeleteClick = (id: string) => {
+        setSelectedCoworkerId(id);
+        setIsDeleteModalOpen(true);
+    };
+
+    const confirmDelete = () => {
+        if (!selectedCoworkerId) return;
+
+        deleteMutation.mutate(selectedCoworkerId, {
+            onSuccess: () => {
+                queryClient.invalidateQueries({ queryKey: [QueryKeys.TALENT_HUB_CO_WORKERS] });
+                setIsDeleteModalOpen(false);
+                setSelectedCoworkerId(null);
+
+            },
+        });
+    };
 
     // const [currentPage, setCurrentPage] = React.useState(1);
     // const itemsPerPage = 4;
@@ -95,7 +122,7 @@ export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
                                                 <Image src={"/svg/edit.svg"} alt="dit" width={24} height={24} />
 
                                             </button>
-                                            <button className="cursor-pointer flex-none">
+                                            <button className="cursor-pointer flex-none" onClick={() => handleDeleteClick(row?.id)}>
                                                 <Image src={"/svg/delete.svg"} alt="delete" width={24} height={24} />
 
                                             </button>
@@ -112,6 +139,11 @@ export default function CoWorkerTable({ coWorkersData }: coWorkerProp) {
                         }
                     </tbody>
                 </table>
+                <DeleteConfirmationModal
+                    isOpen={isDeleteModalOpen}
+                    onClose={() => setIsDeleteModalOpen(false)}
+                    onConfirm={confirmDelete}
+                />
             </div>
             {/* <div className="flex justify-between items-center mt-4">
                 <p className="text-sm">

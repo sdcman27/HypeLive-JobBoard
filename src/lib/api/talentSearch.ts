@@ -1,7 +1,7 @@
 
 "use server"
 import { ITalentSearchProfile, IUsersList, TalentCategoryList, TalentHubSearchFilters } from "@/types/ISearch";
-import { axiosInstance } from "../supabase/fetch/axios";
+import { axiosInstance } from "../../app/supabase/axios";
 import { IUserEditProfile, IUserProfile } from "@/types/IUser";
 import axios from "axios";
 

@@ -15,7 +15,7 @@ export default function AddCoWorkerModal({ isOpen, onClose }: Props) {
     const [selectedUser, setSelectedUser] = React.useState("");
     const [selectedCategory, setSelectedCategory] = React.useState("");
      const [filters] = React.useState<TalentHubSearchFilters>({
-        viewType: "list", // default
+        viewType: "list",
     });
 
     const { mutate: addCoWorker, isPending, isError: error } = useAddCoWorker();

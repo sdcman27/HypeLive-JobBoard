@@ -1,6 +1,6 @@
 // import { axiosInstance } from "../fetch/axios";
-import { WithAuth } from "../supabase/fetch/with-auth";
-import { axiosInstance } from "../supabase/fetch/axios";
+import { WithAuth } from "../../app/supabase/with-auth";
+import { axiosInstance } from "../../app/supabase/axios";
 
 
 class UserServiceClass extends WithAuth {

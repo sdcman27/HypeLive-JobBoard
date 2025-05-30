@@ -1,6 +1,6 @@
 "use server"
 import { IHire, IHiredTalentDetailsResponse, IJobResponse } from "@/types/ICampaigns";
-import { axiosInstance } from "../supabase/fetch/axios";
+import { axiosInstance } from "../../app/supabase/axios";
 
 export const fetchHiredList = async (): Promise<IHire[]> => {
     const response = await axiosInstance.get("/talenthub/recruiter/hired");

@@ -1,5 +1,5 @@
 "use server"
-import { axiosInstance } from "../supabase/fetch/axios";
+import { axiosInstance } from "../../app/supabase/axios";
 import { IAudition, IAuditionsList } from "@/types/IAuditions";
 
 export const fetchAuditonsPendingList = async (): Promise<IAuditionsList> => {

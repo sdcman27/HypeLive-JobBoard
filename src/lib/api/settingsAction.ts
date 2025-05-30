@@ -1,6 +1,6 @@
 "use server"
 import { IAddCoWorkerResponse, ICoWorkerResponse, IDashboardCountsResponse } from "@/types/ISettings";
-import { axiosInstance } from "../supabase/fetch/axios";
+import { axiosInstance } from "../../app/supabase/axios";
 import axios from "axios";
 
 export const fetchCoWorkers = async (): Promise<ICoWorkerResponse[] | null> => {
@@ -68,5 +68,27 @@ export const addCoWorker = async (
       console.error("Unknown error occurred while adding co-worker.");
     }
     return null;
+  }
+};
+
+// delete coworker
+export const deleteCoworker = async (coworkerId: string): Promise<boolean> => {
+  try {
+    const response = await axiosInstance.delete(`/talenthub/coworkers/${coworkerId}`);
+
+    if (response.status !== 200) {
+      throw new Error("Failed to delete coworker.");
+    }
+
+    return true; // ✅ Successfully deleted
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      console.error("Axios Error:", error.response?.data || error.message);
+    } else if (error instanceof Error) {
+      console.error("General Error:", error.message);
+    } else {
+      console.error("Unknown error occurred.");
+    }
+    return false;
   }
 };

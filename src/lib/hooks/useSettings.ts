@@ -1,5 +1,5 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { addCoWorker, fetchCoWorkers, fetchDashboardCounts } from "../api/settingsAction";
+import { addCoWorker, deleteCoworker, fetchCoWorkers, fetchDashboardCounts } from "../api/settingsAction";
 import { QueryKeys } from "../enums/enums";
 import { toast } from "react-toastify";
 
@@ -25,6 +25,17 @@ export const useAddCoWorker = () => {
     },
     onError: () => {
       toast.error("Failed to add co-worker. Please try again.");
+    },
+  });
+};
+export const useDeleteCoworker = () => {
+  return useMutation({
+    mutationFn: (coworkerId: string) => deleteCoworker(coworkerId),
+    onSuccess: () => {
+      toast.success("Co-worker successfully deleted.");
+    },
+    onError: () => {
+      toast.error("Failed to delete co-worker. Please try again.");
     },
   });
 };
