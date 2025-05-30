@@ -1,7 +1,7 @@
 "use server";
 
 import { encodedRedirect } from "@/lib/utils";
-import { createClient } from "@/app/route";
+import { createClient } from "@/app/server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 

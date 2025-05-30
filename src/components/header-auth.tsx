@@ -3,7 +3,7 @@ import { signOutAction } from "@/app/actions";
 import Link from "next/link";
 // import { Badge } from "./ui/badge";
 // import { Button } from "./ui/button";
-import { createClient } from "@/app/route";
+import { createClient } from "@/app/server";
 import { hasEnvVars } from "@/app/supabase/check-env-vars";
 // import { Badge } from "./badge";
 
