@@ -27,5 +27,6 @@ export enum QueryKeys {
     TALENT_HUB_MY_PROFILE = "TALENT_HUB_MY_PROFILE",
     TALENT_HUB_CO_WORKERS= "talentHubCoWorkers",
     TALENT_HUB_DASHBOARD_COUNTS = "talentHubDashboardCounts",
-    DASHBOARD_CATEGORIES= "dashboard_categories"
+    DASHBOARD_CATEGORIES= "dashboard_categories",
+    APPLICATIONS_ANALYTICS="dashboard_analytics"
 }

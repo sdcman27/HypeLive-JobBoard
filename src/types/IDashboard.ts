@@ -13,3 +13,15 @@ export interface ICategoryPostsResponse {
   category: string;
   posts: IPost[];
 }
+
+export interface IAnalyticsEntry {
+  date: string;
+  completed: string;
+  open: string;
+}
+
+export interface IAnalyticsResponse {
+  week: IAnalyticsEntry[];
+  month: IAnalyticsEntry[];
+  year: IAnalyticsEntry[]
+}

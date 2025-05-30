@@ -1,4 +1,4 @@
-import { createClient } from "@/app/server";
+import { createClient } from "@/app/route";
 
 export class WithAuth {
     protected async fetch(url: string, config?: RequestInit) {

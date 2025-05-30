@@ -3,6 +3,7 @@ import RevenueChart from "@/components/rechart/rechart"
 import TopVideoChart from "@/components/video-chart/video-chart"
 import { useDashboardCategories } from "@/lib/hooks/useDashboard";
 import Image from "next/image"
+import Link from "next/link";
 
 export default function Dashboard() {
     const { data, isLoading, error } = useDashboardCategories({ page: 1, limit: 10 });
@@ -34,7 +35,7 @@ export default function Dashboard() {
                 <h2 className="text-primary font-semibold tracking-wider mb-2">Over View</h2>
                 <div className="overflow-hidden">
                     <div className="flex gap-4 overflow-x-scroll pb-4" style={{ scrollbarWidth: "none" }}>
-                        <div className="bg-[#2C2D31] min-w-[250px] p-4 rounded-lg flex items-center gap-4 pr-4">
+                        <Link href={"/dashboard/post/category"} className="bg-[#2C2D31] min-w-[250px] p-4 rounded-lg flex items-center gap-4 pr-4">
                             <div className="rounded-lg bg-primary w-fit p-2 flex-none">
                                 <Image src={"/svg/dance.svg"} alt={"category"} width={24} height={24} />
                             </div>
@@ -42,7 +43,7 @@ export default function Dashboard() {
                             <span className="block">Most Liked Category</span>
                             <span className="whitespace-nowrap w-[150px] w-inherit text-sm text-primary">{data?.category}</span>
                             </p>
-                        </div>
+                        </Link>
                         {overview?.map((value) => {
                             return (
                                 <div key={value?.id} className="bg-[#2C2D31] w-[250px] p-4 rounded-lg flex items-center gap-2 pr-4">

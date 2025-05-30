@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { createClient } from '@/app/server';
+import { createClient } from '@/app/route';
 
 export const axiosInstance = axios.create({
   baseURL:  'https://api.joinhype.live',

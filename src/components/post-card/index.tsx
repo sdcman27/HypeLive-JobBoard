@@ -1,6 +1,5 @@
 // components/PostCard.tsx
 import { Heart } from "lucide-react";
-import Image from "next/image";
 
 export default function PostCard({
   userImage,
@@ -8,12 +7,14 @@ export default function PostCard({
   postMedia,
   category,
   likes,
+  thumbnail
 }: {
   userImage: string;
   username: string;
   postMedia: string;
   category: string;
   likes: number;
+  thumbnail: string
 }) {
   return (
     <div className="bg-[#1c1c1e] rounded-xl overflow-hidden border border-[#2c2c2e] w-full max-w-3xl mx-auto mt-4">
@@ -33,13 +34,25 @@ export default function PostCard({
 </div>
       {/* Media */}
       <div className="w-full h-80 bg-black">
-        <Image
+        {/* <Image
         width={650}
         height={500}
           src={postMedia}
           alt="Post media"
           className="w-full h-full object-cover"
-        />
+        /> */}
+        <video
+            className="w-full h-full object-cover"
+            controls
+            autoPlay
+            muted
+            loop
+            playsInline
+            poster={thumbnail}
+          >
+            <source src={postMedia} type="application/x-mpegURL" />
+            Your browser does not support the video.
+          </video>
         {/* If it's video, replace <img> with <video controls /> */}
       </div>
 
