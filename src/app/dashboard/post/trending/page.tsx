@@ -1,5 +1,5 @@
 "use client"
-import PostCard from "@/components/post-card"
+// import PostCard from "@/components/post-card"
 import { useDashboardCategories } from "@/lib/hooks/useDashboard";
 
 export default function Post() {
