@@ -80,8 +80,10 @@ export default async function RootLayout({
             md:w-[calc(100%-12rem)]  
             transition-all 
             duration-300
-            mt-8
-            p-4
+            sm:mt-8
+            mt-10
+            sm:p-4
+            p-2
           "
           style={{width:"-webkit-fill-available"}}
       >

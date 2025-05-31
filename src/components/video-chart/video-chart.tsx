@@ -33,10 +33,10 @@ export default function TopVideoChart() {
     <section className='rounded-lg p-6 bg-[#2C2D31]'>
         <h2 className="text-primary font-semibold text-lg mb-4">Top 03 Video</h2>
     <div className=" sm:flex items-center">
-      <div className="w-40">
+      <div className="w-40 sm:mx-0 mx-auto">
         <Doughnut data={data} options={options} />
       </div>
-      <div className="ml-6">
+      <div className="sm:ml-6 ml-auto sm:mt-0 mt-4">
         <ul className="space-y-4 text-sm text-gray-100">
           <li className="flex items-center">
             <div className='w-5 h-5 rounded-full border-2 border-[#39C3FD] relative mr-2'>

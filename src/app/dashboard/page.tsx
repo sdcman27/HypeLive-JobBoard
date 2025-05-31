@@ -57,7 +57,7 @@ export default function Dashboard() {
                     </div>
                 </div>
                 <div className="grid xl:grid-cols-[2fr_1fr] gap-4">
-                    <div className="w-full">
+                    <div className="w-full overflow-hidden">
                         <RevenueChart />
                     </div>
                     <div className="w-full">

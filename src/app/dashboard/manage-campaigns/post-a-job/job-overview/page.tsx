@@ -43,11 +43,11 @@ export default function ReviewJobPost(){
                                 <Image src={"/svg/pencil.svg"} alt="pencil" width={32} height={32} />
                             </h3>
                             <p className="text-[#b6b6b8] pb-3 space-x-6">
-                                <span>Figma</span>
-                                <span>Web Design</span>
-                                <span>Graphic Design</span>
-                                <span>Wireframing</span>
-                                <span>User Flow</span>
+                                <span className="sm:inline block">Figma</span>
+                                <span className="sm:inline block">Web Design</span>
+                                <span className="sm:inline block">Graphic Design</span>
+                                <span className="sm:inline block">Wireframing</span>
+                                <span className="sm:inline block">User Flow</span>
                             </p>
                         </div>
                         <div className="border-b border-[#4f5053] mt-6">

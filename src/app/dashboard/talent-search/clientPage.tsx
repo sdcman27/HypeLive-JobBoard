@@ -61,7 +61,7 @@ export default function TalentGrid() {
         <div className="bg-black min-h-screen text-white py-6">
             <h2 className="sm:text-xl text-lg font-semibold">Talent Search</h2>
             <section className="bg-[#232428] rounded-xl mt-4 p-8">
-                <div className="flex justify-between items-center mb-4">
+                <div className="sm:flex justify-between items-center mb-4">
                     <div className="flex gap-4">
                         <div className="w-[195px] relative">
                             <CustomInput
@@ -93,7 +93,7 @@ export default function TalentGrid() {
                     {/* advance filter */}
 
 
-                    <div className="flex gap-8 items-center">
+                    <div className="sm:flex gap-8 items-center sm:mt-0 mt-2">
                         <div className="flex gap-2 w-fit rounded-full p-1">
                             <button
                                 className={`px-4 py-2 flex items-center rounded-xl text-sm cursor-pointer bg-[#2C2D31] ${gridView ? 'border border-white font-semibold' : ''}`}
@@ -110,15 +110,15 @@ export default function TalentGrid() {
                                 <span> List View</span>
 
                             </button>
-                            <button className="bg-theme px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap font-semibold" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
 
                         </div>
+                            <button className="bg-theme px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap font-semibold sm:mt-0 mt-2" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
                     </div>
                 </div>
                 {advanceFilter &&
                     <div className="bg-[#2C2D31] text-white p-6 rounded-xl shadow-lg w-full max-w-4xl mx-auto sm:mt-8 mt-4 relative">
                         <h2 className="text-lg font-semibold mb-4">Advanced Filters</h2>
-                        <div className="grid grid-cols-2 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 gap-4">
                             {/* Category Dropdown */}
                             <select
                                 value={category}

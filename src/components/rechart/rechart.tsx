@@ -54,7 +54,7 @@ const options: ChartOptions<'line'> = {
     y: {
       ticks: {
         color: '#fff',
-        callback: (value: number | string) => `${Number(value) / 1000}k`,
+        callback: (value: number | string) => `${Number(value)}k`,
         stepSize: 5000,
       },
       grid: { color: '#444' },

@@ -74,7 +74,7 @@ export default function ProfileDetails({ params }: { params: Params }) {
                 </div>
                 {/* right part */}
                 <div className="w-full">
-                    <div className="grid lg:grid-cols-2 grid-cols-1 gap-x-6 gap-y-8 h-fit">
+                    <div className="grid lg:grid-cols-2 grid-cols-1 gap-x-6 gap-y-8 h-fit sm:mt-0 mt-4">
                         <CustomInput label="Full Name" placeholder="Full name" value={data?.firstName ?? "--"} icon={UserIcon} alt="user" readOnly secondary />
                         <CustomInput label="Username" placeholder="Username" value={data?.username ?? "--"} icon={UserNameIcon} alt="username" readOnly secondary />
                         <CustomInput label="Location" placeholder="Location" value={data?.location ?? "--"} icon={LocationIcon} alt="location" readOnly secondary />

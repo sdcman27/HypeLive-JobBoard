@@ -7,8 +7,8 @@ export default function CreateContract() {
             <section className="bg-[#232428] p-4 rounded-xl">
                 <div className="max-w-7xl mx-auto">
                     {/* Header */}
-                    <div className="flex items-center justify-between mb-6">
-                        <div className="flex items-center gap-4">
+                    <div className="sm:flex items-center justify-between mb-6 relative">
+                        <div className="sm:flex items-center gap-4 sm:mb-0 mb-4">
                             <Image
                                 src="/dummy-user.avif"
                                 alt="Jason Price"
@@ -21,7 +21,7 @@ export default function CreateContract() {
                                 <span className="text-xs text-green-400 bg-green-900 px-2 py-0.5 rounded-full">● Active</span>
                             </div>
                         </div>
-                        <div className="flex items-center gap-6 text-sm border-l border-[#656568] !pl-4">
+                        <div className="sm:flex items-center gap-6 text-sm border-l border-[#656568] !pl-4">
                             <div>
                                 <div className="text-[16px]">Last Clocked In</div>
                                 <div className="text-gray-400">A few seconds ago</div>
@@ -35,8 +35,8 @@ export default function CreateContract() {
                                 <div className="text-gray-400">#EMP07</div>
                             </div>
                         </div>
-                        <div className="flex items-center gap-6 text-sm">
-                            <div className="flex items-center gap-2">
+                        <div className="flex items-center gap-6 text-sm sm:mt-0 mt-4">
+                            <div className="flex items-center gap-2 sm:relative absolute top-2 right-1">
                                 <button className="p-2 rounded-full border border-[#656568] w-10 h-10">❮</button>
                                 <span>1 of 32</span>
                                 <button className="p-2 rounded-full border border-[#656568] w-10 h-10">❯</button>
@@ -50,14 +50,14 @@ export default function CreateContract() {
                         <div>
                             {/* Contract Duration */}
                             <div className="bg-[#2C2D31] p-5 rounded-xl h-fit">
-                                <div className="flex justify-between">
+                                <div className="sm:flex justify-between">
                                     <h3 className="text-lg font-semibold mb-4 tracking-wider">Contract Duration</h3>
                                     <div className="flex gap-2">
-                                        <button className="border border-[#656568] px-4 h-9 rounded-lg">Terminate</button>
-                                        <button className="bg-primary text-black px-4 h-9 rounded-lg">Extend Contract</button>
+                                        <button className="border border-[#656568] px-4 h-9 rounded-lg sm:text-[16px] text-sm">Terminate</button>
+                                        <button className="bg-primary text-black px-4 h-9 rounded-lg sm:text-[16px] text-sm">Extend Contract</button>
                                     </div>
                                 </div>
-                                <div className="flex justify-between text-sm mt-4">
+                                <div className="sm:flex justify-between text-sm mt-4">
                                     <div>
                                         <div className="text-gray-400">Contract Start</div>
                                         <div className="text-primary">17 September 2023</div>

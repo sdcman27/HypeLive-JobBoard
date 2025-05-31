@@ -111,7 +111,7 @@ export default function PostJob() {
             }
             {steps === 'details' &&
                 <div className="bg-[#232428] rounded-xl text-white p-4 h-full">
-                    <div className="my-12 relative h-[90%] px-6">
+                    <div className="my-12 relative h-[90%] sm:px-6 px-2">
                         <h2 className="text-center font-semibold text-lg mb-6">Add any details you have to start with in a <br />
                             sentence or two.</h2>
                         <div className="w-[80%] mx-auto">
@@ -128,7 +128,7 @@ export default function PostJob() {
                 <div className="bg-[#232428] rounded-xl text-white p-4 h-full">
                     <div className="my-12 relative h-[90%] px-6 max-w-5xl mx-auto">
                         <h2 className="text-center font-semibold text-xl mb-8">Tell us about your budget.</h2>
-                        <div className="grid grid-cols-2 gap-6">
+                        <div className="grid sm:grid-cols-2 gap-6">
                             <div className={`bg-[#2C2D31] h-20 cursor-pointer p-4 rounded-xl grid grid-cols-[6fr_1fr] justify-between gap-4 items-center ${rateBudget === "hourly" ? "border-primary" : ""}`} onClick={() => setRateBudget('hourly')}>
                                 <p className="text-primary">Hourly Rate</p>
                                 <span className={`block rounded-full w-4 h-4 p-[3px] border border-[#E1C258] ml-auto ${rateBudget === "hourly" ? "bg-primary" : ""}`}></span>
@@ -149,19 +149,19 @@ export default function PostJob() {
                         }
                         {rateBudget === "hourly" &&
                             <>
-                                <div className="flex flex-wrap gap-12 sm:mt-8 mt-4">
+                                <div className="flex flex-wrap sm:gap-12 gap-2 sm:mt-8 mt-4">
                                     <div>
                                         <span className="mr-2">From</span>
-                                        <input type="number" className="p-2 bg-[#2C2D31] focus:outline-none rounded-lg px-2 mt-2 mb-4 text-primary" placeholder="Price" onChange={(e) => setMinimumHourlyRate(e.target.value)} />
+                                        <input type="number" className="p-2 bg-[#2C2D31] focus:outline-none rounded-lg px-2 mt-2 mb-4 text-primary w-[140px]" placeholder="Price" onChange={(e) => setMinimumHourlyRate(e.target.value)} />
                                         <span className="ml-4">/hr</span>
                                     </div>
                                     <div>
                                         <span className="mr-2">To</span>
-                                        <input type="number" className="p-2 bg-[#2C2D31] focus:outline-none rounded-lg px-2 mt-2 mb-4 text-primary" placeholder="Price" onChange={(e) => setMaximumHourlyRate(e.target.value)} />
+                                        <input type="number" className="p-2 bg-[#2C2D31] focus:outline-none rounded-lg px-2 mt-2 mb-4 text-primary w-[140px]" placeholder="Price" onChange={(e) => setMaximumHourlyRate(e.target.value)} />
                                         <span className="ml-4">/hr</span>
                                     </div>
                                 </div>
-                                <p className="mt-2">This is the average rate for similar precious.</p>
+                                <p className="mt-2 mb-[75px]">This is the average rate for similar precious.</p>
                             </>
                         }
                         <div className="flex justify-end mt-20 gap-4 items-end absolute bottom-4 right-4">
