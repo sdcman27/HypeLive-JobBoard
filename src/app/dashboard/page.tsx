@@ -32,8 +32,8 @@ export default function Dashboard() {
                         })}
                     </div>
                 </div>
-                <h2 className="text-primary font-semibold tracking-wider mb-2">Over View</h2>
-                <div className="overflow-hidden">
+                {/* <h2 className="text-primary font-semibold tracking-wider mb-2">Over View</h2> */}
+                {/* <div className="overflow-hidden">
                     <div className="flex gap-4 overflow-x-scroll pb-4" style={{ scrollbarWidth: "none" }}>
                         <Link href={"/dashboard/post/category"} className="bg-[#2C2D31] min-w-[250px] p-4 rounded-lg flex items-center gap-4 pr-4">
                             <div className="rounded-lg bg-primary w-fit p-2 flex-none">
@@ -55,7 +55,7 @@ export default function Dashboard() {
                             )
                         })}
                     </div>
-                </div>
+                </div> */}
                 <div className="grid xl:grid-cols-[2fr_1fr] gap-4">
                     <div className="w-full overflow-hidden">
                         <RevenueChart />

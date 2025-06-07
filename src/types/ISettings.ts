@@ -26,3 +26,9 @@ export interface IAddCoWorkerResponse {
   createdAt: string; // ISO string format
   updatedAt: string; // ISO string format
 }
+export interface ICoworkerUpdate extends IAddCoWorkerResponse {
+  name: string;
+  userId: string;
+  avatar: string;
+  status: string; // adjust as per your system
+}

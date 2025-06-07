@@ -24,7 +24,7 @@ export default function SettingProfileCard() {
     }
 
     return (
-      <div className="max-w-[250px] min-w-[230] w-full bg-[#2C2D31] text-white rounded-2xl pb-4 h-auto">
+      <div className="sm:max-w-[250px] max-w-full min-w-[230] w-full bg-[#2C2D31] text-white rounded-2xl pb-4 h-auto">
         <div className="flex flex-col items-center p-6">
           <Image
             src={data?.avatar || "dummy-user.avif"}

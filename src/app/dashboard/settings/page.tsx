@@ -32,14 +32,14 @@ export default function Settings() {
     return (
         <div className="mt-4">
             <h1 className="text-xl">Settings</h1>
-            <section className="bg-[#232428] p-6 mt-4 rounded-xl lg:flex gap-6">
+            <section className="bg-[#232428] sm:p-6 p-2 mt-4 rounded-xl lg:flex gap-6">
                 <SettingProfileCard />
-                <div className="w-full bg-[#2C2D31] rounded-xl lg:mt-0 mt-6">
-                    <div className="flex justify-between w-full px-6 border-b border-[#414245] font-semibold text-sm">
+                <div className="w-full bg-[#2C2D31] rounded-xl lg:mt-0 mt-6 overflow-hidden">
+                    <div className="flex gap-4 justify-between w-full px-6 border-b border-[#414245] font-semibold text-sm overflow-x-auto pb-2" style={{scrollbarWidth:"none"}}>
                         {tabsCollection?.map((tab) => {
                             return (
 
-                                <div key={tab?.id} className={`tracking-wider py-5 cursor-pointer ${activeTab === tab?.id ? "border-b-2 border-[#E1C258]" : ""}`} onClick={() => setActiveTab(tab?.id)}>{tab?.tabName}</div>
+                                <div key={tab?.id} className={`tracking-wider py-5 cursor-pointer whitespace-nowrap ${activeTab === tab?.id ? "border-b-2 border-[#E1C258]" : ""}`} onClick={() => setActiveTab(tab?.id)}>{tab?.tabName}</div>
                             )
                         })}
                     </div>

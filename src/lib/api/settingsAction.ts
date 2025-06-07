@@ -1,5 +1,5 @@
 "use server"
-import { IAddCoWorkerResponse, ICoWorkerResponse, IDashboardCountsResponse } from "@/types/ISettings";
+import { IAddCoWorkerResponse, ICoWorkerResponse, ICoworkerUpdate, IDashboardCountsResponse } from "@/types/ISettings";
 import { axiosInstance } from "../../app/supabase/axios";
 import axios from "axios";
 
@@ -92,3 +92,34 @@ export const deleteCoworker = async (coworkerId: string): Promise<boolean> => {
     return false;
   }
 };
+// update coworker status and category
+export interface IUpdateCoworkerPayload {
+  category: string;
+  status: "pending" | "accepted" | "rejected";
+}
+export const updateCoworker = async (
+  coworkerId: string,
+  updateData: IUpdateCoworkerPayload
+): Promise<ICoworkerUpdate> => {
+  try {
+    const response = await axiosInstance.patch(`/talenthub/coworkers/${coworkerId}`, updateData);
+
+    if (response.status !== 200) {
+      throw new Error("Failed to update coworker.");
+    }
+
+    return response.data as ICoworkerUpdate;
+  } catch (error: unknown) {
+    if (axios.isAxiosError(error)) {
+      console.error("Axios Error:", error.response?.data || error.message);
+    } else if (error instanceof Error) {
+      console.error("General Error:", error.message);
+    } else {
+      console.error("Unknown error occurred.");
+    }
+
+    throw new Error("Update coworker request failed."); // 🔥 force the mutation to fail
+  }
+};
+
+

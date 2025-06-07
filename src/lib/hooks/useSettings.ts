@@ -1,7 +1,8 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { addCoWorker, deleteCoworker, fetchCoWorkers, fetchDashboardCounts } from "../api/settingsAction";
+import { addCoWorker, deleteCoworker, fetchCoWorkers, fetchDashboardCounts, IUpdateCoworkerPayload, updateCoworker } from "../api/settingsAction";
 import { QueryKeys } from "../enums/enums";
 import { toast } from "react-toastify";
+import { ICoworkerUpdate } from "@/types/ISettings";
 
 export const useTalentHubCoWorkers = () => {
   return useQuery({
@@ -37,5 +38,16 @@ export const useDeleteCoworker = () => {
     onError: () => {
       toast.error("Failed to delete co-worker. Please try again.");
     },
+  });
+};
+export const useUpdateCoworker = () => {
+  return useMutation<ICoworkerUpdate, unknown, { id: string; data: IUpdateCoworkerPayload }>({
+    mutationFn: ({ id, data }) => updateCoworker(id, data),
+    // onSuccess: () => {
+    //   toast.success("Co-worker successfully updated.");
+    // },
+    // onError: () => {
+    //   toast.error("Failed to update co-worker. Please try again.");
+    // },
   });
 };

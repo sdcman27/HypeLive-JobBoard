@@ -1,3 +1,4 @@
+import { MoreVertical } from "lucide-react"
 import Image from "next/image"
 import React from "react"
 
@@ -53,7 +54,7 @@ const UserListUi : React.FC<userProp> = ({imageUrl,alt,userName,email,gender,cat
             
             }
         <button className="text-black mr-4 bg-[#F4F9FD] rounded-lg cursor-pointer px-3 py-1">
-            Message
+           <MoreVertical size={24} />
         </button>
         </div>
 
