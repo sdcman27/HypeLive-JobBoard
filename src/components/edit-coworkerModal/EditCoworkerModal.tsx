@@ -11,6 +11,7 @@ interface Props {
     onClose: () => void;
     coworker: ICoWorkerResponse | null;
 }
+type CoworkerStatus = "pending" | "accepted" | "rejected";
 
 const EditCoworkerModal: React.FC<Props> = ({ isOpen, onClose, coworker }) => {
     const [category, setCategory] = useState("");
@@ -105,7 +106,7 @@ const EditCoworkerModal: React.FC<Props> = ({ isOpen, onClose, coworker }) => {
                     <select
                         className="w-full px-4 py-2 rounded-md bg-[#2a2a2a] border border-gray-600 text-white"
                         value={status}
-                        onChange={(e) => setStatus(e.target.value as any)}
+                        onChange={(e) => setStatus(e.target.value as CoworkerStatus)}
                     >
                         <option value="pending">Pending</option>
                         <option value="accepted">Accepted</option> {/* 👈 Just change label */}
