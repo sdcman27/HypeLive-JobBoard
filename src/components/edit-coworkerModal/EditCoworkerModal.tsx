@@ -113,7 +113,7 @@ const EditCoworkerModal: React.FC<Props> = ({ isOpen, onClose, coworker }) => {
                     </select>
                     {updateMutation.isError && (
                         <p className="text-red-500 text-sm mt-2">
-                            "Update failed. Please try again."
+                            &quot;Update failed. Please try again.&quot;
                         </p>
                     )}
 

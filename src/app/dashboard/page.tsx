@@ -3,7 +3,6 @@ import RevenueChart from "@/components/rechart/rechart"
 import TopVideoChart from "@/components/video-chart/video-chart"
 import { useDashboardCategories } from "@/lib/hooks/useDashboard";
 import Image from "next/image"
-import Link from "next/link";
 
 export default function Dashboard() {
     const { data, isLoading, error } = useDashboardCategories({ page: 1, limit: 10 });
@@ -90,35 +89,35 @@ const albumsArray = [
         imageUrl: "/png/track05.png",
     },
 ]
-const overview = [
-    // {
-    //     id: 1,
-    //     icon: "/svg/dance.svg",
-    //     alt: "dance",
-    //     title: "Dance Hop"
-    // },
-    {
-        id: 2,
-        icon: "/svg/trending.svg",
-        alt: "Trending",
-        title: "Trending"
-    },
-    {
-        id: 3,
-        icon: "/svg/dance.svg",
-        alt: "dance",
-        title: "Dance Hop"
-    },
-    {
-        id: 4,
-        icon: "/svg/popular.svg",
-        alt: "Popular",
-        title: "Popular"
-    },
-    {
-        id: 5,
-        icon: "/svg/favourite.svg",
-        alt: "favourite",
-        title: "Favorites Video"
-    },
-]
+// const overview = [
+//     // {
+//     //     id: 1,
+//     //     icon: "/svg/dance.svg",
+//     //     alt: "dance",
+//     //     title: "Dance Hop"
+//     // },
+//     {
+//         id: 2,
+//         icon: "/svg/trending.svg",
+//         alt: "Trending",
+//         title: "Trending"
+//     },
+//     {
+//         id: 3,
+//         icon: "/svg/dance.svg",
+//         alt: "dance",
+//         title: "Dance Hop"
+//     },
+//     {
+//         id: 4,
+//         icon: "/svg/popular.svg",
+//         alt: "Popular",
+//         title: "Popular"
+//     },
+//     {
+//         id: 5,
+//         icon: "/svg/favourite.svg",
+//         alt: "favourite",
+//         title: "Favorites Video"
+//     },
+// ]
