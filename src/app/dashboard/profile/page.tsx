@@ -157,7 +157,7 @@ export default function Profile() {
                         </div>
                         <div className="flex justify-end mt-6 gap-4">
                             {!isEditing ? (
-                                <button onClick={handleEditClick} className="bg-primary cursor-pointer px-4 py-1.5 rounded-md font-semibold text-black flex gap-2 items-center">
+                                <button onClick={handleEditClick} className="bg-golden cursor-pointer px-4 py-1.5 rounded-md font-semibold text-black flex gap-2 items-center">
                                     <Image src={"/png/edit.png"} alt="edit" width={18} height={18} />
                                     <span>Edit</span>
                                 </button>

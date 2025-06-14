@@ -39,7 +39,7 @@ const HiresListClient = () => {
                 </div>
                 <div className="flex items-center justify-between mb-4">
                     <h1 className="sm:text-2xl text-xl font-bold text-[#E1C258]">Past Hires</h1>
-                    <button className="flex items-center bg-[#E1C258] py-2.5 text-black text-sm font-semibold px-3 rounded-md gap-2">
+                    <button className="flex items-center bg-golden py-2.5 text-black text-sm font-semibold px-3 rounded-md gap-2">
                         <Image src="/svg/add.svg" alt="add" width={24} height={24} />
                         <span>Add Employee</span>
                     </button>

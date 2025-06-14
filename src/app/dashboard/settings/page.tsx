@@ -94,7 +94,7 @@ export default function Settings() {
                                 <CustomInput label="Reset Password*" placeholder="Jason" secondary />
                             </div>
                             <div className="text-right mt-6">
-                            <button className="bg-[#E1C258] text-black rounded-md max-w-48 py-2 w-full cursor-pointer">Save</button>
+                            <button className="bg-golden text-black rounded-md max-w-48 py-2 w-full cursor-pointer">Save</button>
                             </div>
                         </div>
                     }

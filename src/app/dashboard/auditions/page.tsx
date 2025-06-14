@@ -49,7 +49,7 @@ export default function Auditions() {
 
   return (
     <>
-      <div className="flex flex-wrap sm:mt-12 mt-6 p-6 gap-8 bg-[#232428] h-full rounded-xl">
+      <div className="flex flex-wrap justify-center sm:mt-12 mt-6 px-6 py-8 gap-8 bg-[#232428] h-full rounded-xl">
         {cards.map((card, index) => (
           <div
             key={index}
@@ -63,7 +63,7 @@ export default function Auditions() {
             }}
           >
             <Image src={card?.imageUrl} alt="user" width={280} height={140} className="h-[160px] w-full object-cover bg-primary" />
-            <div className="pb-6 px-4 bg-primary pt-4 flex justify-between gap-2">
+            <div className="pb-6 px-4 bg-golden pt-4 flex justify-between gap-2">
               <div>
                 <h3 className="text-lg font-semibold">{card.title}</h3>
                 <p className="text-sm !font-normal mt-1 w-[200px]">{card?.desc}</p>

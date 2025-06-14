@@ -38,7 +38,7 @@ const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditio
   }, [data, isSuccess, router])
 
   return (
-    <div className="flex flex-wrap gap-6">
+    <div className="flex justify-between flex-wrap gap-6">
       {auditions
         .filter((audition) => audition?.id) // skip items without ID
         .map((audition) => (
@@ -47,7 +47,7 @@ const AuditionsList: React.FC<AuditionsListProps> = ({ auditions, pendingAuditio
             <Image src={
               audition?.talentAvatar 
             } alt="user" width={280} height={140} className="w-full h-[180px] object-cover bg-black" />
-            <div className="pb-4 px-4 bg-primary pt-2">
+            <div className="pb-4 px-4 bg-golden pt-2">
               <div>
                 <h3 className="text-lg font-semibold line-clamp-1 capitalize">{audition?.fullName || "N/A"}</h3>
 

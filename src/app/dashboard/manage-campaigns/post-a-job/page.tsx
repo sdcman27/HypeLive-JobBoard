@@ -103,7 +103,7 @@ export default function PostJob() {
                             {/* Bottom Buttons */}
                             <div className="flex justify-end mt-20 gap-4 items-end">
                                 <button className="text-white h-fit px-6 py-2">Cancel</button>
-                                <button className="bg-[#F5C94C] text-black font-medium px-6 py-2 rounded-md h-fit cursor-pointer" onClick={() => setSteps('details')}>Continue</button>
+                                <button className="bg-golden text-black font-medium px-6 py-2 rounded-md h-fit cursor-pointer" onClick={() => setSteps('details')}>Continue</button>
                             </div>
                         </div>
                     </div>
@@ -119,7 +119,7 @@ export default function PostJob() {
                         </div>
                         <div className="flex justify-end mt-20 gap-4 items-end absolute bottom-4 right-4">
                             <button className="text-white h-fit px-6 py-2 cursor-pointer" onClick={() => setSteps('')}>Cancel</button>
-                            <button className="bg-[#F5C94C] text-black font-medium px-6 py-2 rounded-md h-fit cursor-pointer" onClick={() => setSteps('budget')}>Continue</button>
+                            <button className="bg-golden text-black font-medium px-6 py-2 rounded-md h-fit cursor-pointer" onClick={() => setSteps('budget')}>Continue</button>
                         </div>
                     </div>
                 </div>
@@ -167,7 +167,7 @@ export default function PostJob() {
                         <div className="flex justify-end mt-20 gap-4 items-end absolute bottom-4 right-4">
                             <button className="text-white h-fit px-6 py-2 cursor-pointer" onClick={() => setSteps('details')}>Cancel</button>
                             <button
-                                className={`bg-[#F5C94C] text-black font-medium px-6 py-2 rounded-md h-fit cursor-pointer flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-80' : ''
+                                className={`bg-golden text-black font-medium px-6 py-2 rounded-md h-fit cursor-pointer flex items-center justify-center gap-2 ${isSubmitting ? 'opacity-80' : ''
                                     }`}
                                 onClick={handleSubmit}
                                 disabled={isSubmitting}

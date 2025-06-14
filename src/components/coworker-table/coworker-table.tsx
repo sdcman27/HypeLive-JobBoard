@@ -75,7 +75,7 @@ const [selectedCoworker, setSelectedCoworker] = React.useState<ICoWorkerResponse
                     />
 
                 </div>
-                <button onClick={() => setIsModalOpen(true)} className="bg-primary px-4 py-2 rounded-lg font-semibold flex items-center gap-2 cursor-pointer text-black whitespace-nowrap md:mt-0 mt-2">
+                <button onClick={() => setIsModalOpen(true)} className="bg-golden px-4 py-2 rounded-lg font-semibold flex items-center gap-2 cursor-pointer text-black whitespace-nowrap md:mt-0 mt-2">
                     <span>
                         <Image src={"/svg/add.svg"} alt="add" width={24} height={24} />
                     </span> Add Co-Worker

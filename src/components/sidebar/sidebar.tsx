@@ -35,7 +35,7 @@ const Sidebar = () => {
           />
         ))}
       </div>
-      <div className="sm:px-4 px-1 bg-[#E1C258] rounded-xl mx-4 text-black font-semibold py-4">
+      <div className="sm:px-4 px-1 bg-golden rounded-xl mx-4 text-black font-semibold py-4">
         <Link href={""} className="flex items-center md:justify-between justify-center mb-3">
           <div className="md:flex">
             <Image src={"/svg/privacy.svg"} alt="privacy" width={20} height={20} className="inline-block mr-2 w-full" />

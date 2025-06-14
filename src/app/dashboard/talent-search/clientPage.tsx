@@ -112,7 +112,7 @@ export default function TalentGrid() {
                             </button>
 
                         </div>
-                            <button className="bg-theme px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap font-semibold sm:mt-0 mt-2" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
+                            <button className="bg-golden text-black px-4 py-2 rounded-xl cursor-pointer whitespace-nowrap font-semibold sm:mt-0 mt-2" onClick={() => setAdvanceFilter(true)}>Advance Filters</button>
                     </div>
                 </div>
                 {advanceFilter &&
@@ -176,7 +176,7 @@ export default function TalentGrid() {
                         {/* Apply Filters Button */}
                         <div className="mt-6 flex justify-end">
                             <button
-                                className="bg-theme cursor-pointer text-black font-semibold px-6 py-2 rounded-md hover:opacity-80 transition"
+                                className="bg-golden cursor-pointer text-black font-semibold px-6 py-2 rounded-md hover:opacity-80 transition"
                                 onClick={handleApplyFilters}
                             >
                                 Apply Filters
@@ -187,7 +187,7 @@ export default function TalentGrid() {
                     </div>
                 }
                 {gridView ?
-                    <div className={`flex mt-8 ${gridView ? 'flex-wrap gap-6' : ' flex-col gap-4'}`}>
+                    <div className={`flex mt-8 justify-center ${gridView ? 'flex-wrap gap-6' : ' flex-col gap-4'}`}>
                         {!data ?
                             <>
                                 <UserCardSkeleton />

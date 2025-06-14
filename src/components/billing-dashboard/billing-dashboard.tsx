@@ -6,7 +6,7 @@ export default function BillingDashboard() {
             <div className="max-w-7xl mx-auto grid xl:grid-cols-[1.3fr_1fr] gap-6">
                 <div>
                     {/* Current Subscription */}
-                    <div className="bg-[#E1C258] max-w-[457px] text-black px-6 py-4 rounded-2xl relative flex gap-4">
+                    <div className="bg-golden max-w-[457px] text-black px-6 py-4 rounded-2xl relative flex gap-4">
                         <div>
                         <h3 className="font-semibold">Current Subscription Plan</h3>
                         <p className="text-2xl font-bold mt-2">$100.00</p>
@@ -81,7 +81,7 @@ export default function BillingDashboard() {
                             Using 0.55 GB from 1 GB included
                         </p>
                         <div className="space-y-3">
-                            <div className="bg-primary text-black p-4 rounded-lg flex justify-between font-semibold">
+                            <div className="bg-golden text-black p-4 rounded-lg flex justify-between font-semibold">
                                 <span>Silver Membership</span>
                                 <span>₹999 / Year</span>
                             </div>

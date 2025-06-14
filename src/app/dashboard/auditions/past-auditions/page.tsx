@@ -21,9 +21,9 @@ export default function PastAuditions() {
   console.log(data, "datadata")
   return (
     <section>
-      <div className="min-h-full w-full max-w-6xl mx-auto bg-black flex flex-col items-center py-10 px-6">
+      <div className="min-h-full w-full mx-auto bg-black flex flex-col items-center py-10 px-6">
         <h2 className="text-white text-2xl font-bold mb-6 text-left w-full">Past Auditions</h2>
-        <div className="space-y-4 w-full bg-[#232428] rounded-xl p-4"> 
+        <div className="space-y-4 w-full bg-[#232428] rounded-xl sm:p-8 p-4"> 
           <AuditionsList
             auditions={data}
             pastAuditions />

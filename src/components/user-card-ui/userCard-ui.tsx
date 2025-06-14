@@ -20,7 +20,7 @@ const UserCardUi: React.FC<userProp> = ({ imageUrl, alt, userName, role, profile
                     </div>
                 }
             </div>
-            <div className="p-4 bg-[#E1C258] flex items-center justify-between w-full text-black">
+            <div className="p-4 bg-golden flex items-center justify-between w-full text-black">
                 <div>
                     <h2 className="text-lg font-semibold">{userName}</h2>
                     <p className="text-sm mb-4">{role}</p>

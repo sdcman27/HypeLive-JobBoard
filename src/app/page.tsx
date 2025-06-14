@@ -112,7 +112,7 @@ function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-theme cursor-pointer"
+            className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-black bg-golden cursor-pointer"
           >
             {loading ? 'Logging in...' : 'Login'}
           </button>

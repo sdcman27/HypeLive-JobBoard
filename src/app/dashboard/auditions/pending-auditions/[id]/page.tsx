@@ -132,7 +132,7 @@ export default function StartAuditions() {
           <div className="text-right">
             <button
               onClick={handleSave}
-              className="bg-theme rounded-lg cursor-pointer w-28 h-8"
+              className="bg-golden rounded-lg cursor-pointer w-28 h-8"
               disabled={isPending}
             >
               {isPending ? "Saving..." : "Save"}
