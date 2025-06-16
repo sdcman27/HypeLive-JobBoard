@@ -38,7 +38,7 @@ export default async function RootLayout({
   }
 
   return (
-    <main className={`${nunito_Sans.className} flex min-h-screen`}>
+    <main className={`${nunito_Sans.className} flex min-h-[96vh]`}>
       <ToastContainer
         position="top-right"
         autoClose={3000}
@@ -84,6 +84,7 @@ export default async function RootLayout({
             mt-10
             sm:p-4
             p-2
+            relative top-6
           "
           style={{width:"-webkit-fill-available"}}
       >
