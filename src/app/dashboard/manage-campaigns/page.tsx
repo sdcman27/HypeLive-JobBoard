@@ -23,5 +23,5 @@ const cards = [
     { title: "Create Contract", blackIcon: "/svg/contract-black.svg", whiteIcon: "/svg/contract-white.svg", alt: "contract", path: "/dashboard/manage-campaigns/create-contract" },
     { title: "List of Hires", blackIcon: "/svg/hires-black.svg", whiteIcon: "/svg/hires-white.svg", alt: "hires", path: "/dashboard/manage-campaigns/hires-list" },
     { title: "Post a job", blackIcon: "/svg/job-black.svg", whiteIcon: "/svg/job-white.svg", alt: "job", path: "/dashboard/manage-campaigns/post-a-job" },
-    { title: "View Posted Jobs", blackIcon: "/svg/job-black.svg", whiteIcon: "/svg/job-white.svg", alt: "job", path: "/dashboard/manage-campaigns/post-a-job" },
+    { title: "View Posted Jobs", blackIcon: "/svg/job-black.svg", whiteIcon: "/svg/job-white.svg", alt: "job", path: "/dashboard/manage-campaigns/posted-jobs" },
 ];

@@ -44,7 +44,7 @@ export default function Settings() {
                         })}
                     </div>
                     {activeTab === 1 &&
-                        <div className="p-6 grid grid-cols-2 gap-6">
+                        <div className="p-6 grid sm:grid-cols-2 gap-6">
                             <CustomInput label="First Name" value={data?.firstName || "N/A"} secondary readOnly />
                             <CustomInput label="Last Name" value={data?.lastName || "N/A"} secondary readOnly />
                             <CustomInput label="Username" value={data?.username} readOnly secondary />

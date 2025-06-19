@@ -42,7 +42,7 @@ const UserListUi : React.FC<userProp> = ({imageUrl,alt,userName,email,gender,cat
                 <span className="font-semibold block ">Category:</span> {category ? category :"--"}
             </p>
             <p className="min-w-[100px]">
-                <span className="font-semibold block">Full age:</span> {age? age:"--"}
+                <span className="font-semibold block">Age:</span> {age? age:"--"}
             </p>
             <p className="min-w-[200px]">
                 <span className="font-semibold block">Location:</span> {location? location :"--"}
