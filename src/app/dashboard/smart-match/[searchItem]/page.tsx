@@ -12,12 +12,6 @@ const dummyMatches = [
 ];
 
 export default function SearchResultPage() {
-  const params = useParams();
-  const rawSearchItem = params?.searchItem;
-  const searchItem = decodeURIComponent(
-    Array.isArray(rawSearchItem) ? rawSearchItem[0] : rawSearchItem || ""
-  );
-
   return (
     <div className="font-poppins min-h-screen text-white px-4 py-12 flex flex-col items-center gap-12">
       {/* SearchBar */}
