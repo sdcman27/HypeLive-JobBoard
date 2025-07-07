@@ -1,6 +1,5 @@
 "use client";
 
-import { useParams } from "next/navigation";
 import Image from "next/image";
 import SearchBar from "@/components/custom-search/custom-search";
 
