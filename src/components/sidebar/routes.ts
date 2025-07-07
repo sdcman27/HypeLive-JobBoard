@@ -1,15 +1,6 @@
-// import dashboardIcon from "@/public/icons/dashboard.png";
-// import settingsIcon from "@/public/icons/setting.png";
-// import usersIcon from "@/public/icons/users.png";
-// import payoutIcon from "@/public/icons/payout.png";
-// import calendorIcon from "@/public/icons/calendar.png";
-// import giftIcon from "@/public/icons/gifts.png";
-// import agencyIcon from "@/public/icons/agencies.png";
-// import supportsIcon from "@/public/icons/supports.png"
-// import reportIcon from "@/public/icons/report.png"
-import { Caravan, CircleUserRound, LayoutDashboard, Settings, Smartphone } from "lucide-react";
-import { SiAdobeaudition } from "react-icons/si";
-// import { StaticImageData } from "next/image";
+
+import {  LayoutDashboard, MessageCircle } from "lucide-react";
+import {UserIcon, AuditionIcon, ManageCampaignsIcon, SettingIcon, SmartMatchIcon } from "@/assets/svgs/index"
 import { FC } from "react";
 
 
@@ -33,31 +24,37 @@ export const routes: RouteItem[] = [
     id: 2,
     label: "Talent Search",
     href: "/dashboard/talent-search",
-    icon: CircleUserRound,
+    icon: UserIcon,
   },
   {
     id: 3,
     label: "Auditions",
     href: "/dashboard/auditions",
-    icon: SiAdobeaudition,
+    icon: AuditionIcon,
   },
   {
     id: 4,
     label: "Manage Campaigns",
     href: "/dashboard/manage-campaigns",
-    icon: Caravan,
+    icon: ManageCampaignsIcon,
   },
    {
     id: 5,
     label: "SmartMatch",
     href: "/dashboard/smart-match",
-    icon: Smartphone,
+    icon: SmartMatchIcon,
+  },
+   {
+    id: 6,
+    label: "Message",
+    href: "/dashboard/message",
+    icon: MessageCircle,
   },
   {
-    id: 6,
+    id: 7,
     label: "Settings",
     href: "/dashboard/settings",
-    icon: Settings,
+    icon: SettingIcon,
   },
   
 ];
