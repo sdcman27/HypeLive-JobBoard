@@ -7,7 +7,7 @@
 // import agencyIcon from "@/public/icons/agencies.png";
 // import supportsIcon from "@/public/icons/supports.png"
 // import reportIcon from "@/public/icons/report.png"
-import { Caravan, CircleUserRound, LayoutDashboard, Settings } from "lucide-react";
+import { Caravan, CircleUserRound, LayoutDashboard, Settings, Smartphone } from "lucide-react";
 import { SiAdobeaudition } from "react-icons/si";
 // import { StaticImageData } from "next/image";
 import { FC } from "react";
@@ -47,8 +47,14 @@ export const routes: RouteItem[] = [
     href: "/dashboard/manage-campaigns",
     icon: Caravan,
   },
-  {
+   {
     id: 5,
+    label: "SmartMatch",
+    href: "/dashboard/smart-match",
+    icon: Smartphone,
+  },
+  {
+    id: 6,
     label: "Settings",
     href: "/dashboard/settings",
     icon: Settings,

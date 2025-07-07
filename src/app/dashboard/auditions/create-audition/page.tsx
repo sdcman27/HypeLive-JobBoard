@@ -1,6 +1,6 @@
-export default function CreateAuditions(){
-    return(
-        <div className="flex justify-center items-center min-h-full bg-black">
+export default function CreateAuditions() {
+  return (
+    <div className="flex justify-center items-center min-h-full bg-black">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {cards.map((card, index) => (
           <div
@@ -13,10 +13,10 @@ export default function CreateAuditions(){
         ))}
       </div>
     </div>
-    )
+  );
 }
 const cards = [
-    { title: "Create an Audition", fullWidth: true },
-    { title: "List of Pending Auditions", fullWidth: false },
-    { title: "Past Auditions", fullWidth: false },
-  ];
+  { title: "Create an Audition", fullWidth: true },
+  { title: "List of Pending Auditions", fullWidth: false },
+  { title: "Past Auditions", fullWidth: false },
+];

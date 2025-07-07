@@ -15,7 +15,7 @@ export const createClient = async () => {
         },
         setAll(cookiesToSet) {
           try {
-            cookiesToSet.forEach(({ name, value, options }) => {
+            cookiesToSet?.forEach(({ name, value, options }) => {
               cookieStore.set(name, value, options);
             });
           } catch (error) {

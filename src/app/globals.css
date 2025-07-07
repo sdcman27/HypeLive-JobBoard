@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 :root {
@@ -11,8 +12,13 @@
 body {
   background: var(--black);
   color: var(--white);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
 }
+
+.font-poppins {
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
 .bg-golden {
   @apply bg-gradient-to-r from-[#70602C] via-[#D2BF91] to-[#70602C];
 }
@@ -20,41 +26,32 @@ body {
   @apply bg-transparent hover:bg-gradient-to-r hover:from-[#70602C] hover:via-[#D2BF91] hover:to-[#70602C];
 }
 
-/* .border-primary {
-  border: 1px solid transparent;
-  border-radius: 9999px; 
-  background-image: linear-gradient(black, black), 
-                    linear-gradient(90deg, #746430, #CFBC8D, #766532);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-} */
- .border-primary{
+.border-primary {
   border: 1px solid #E1C258;
- }
- .border-secondary {
+}
+.border-secondary {
   border: 1px solid #4f5053;
 }
-.bg-primary{
+.bg-primary {
   background-color: var(--primary);
 }
-.text-primary{
+.text-primary {
   color: var(--primary);
 }
-.bg-theme{
-  /* background: linear-gradient(90deg, #746430, #CFBC8D, #766532); */
+.bg-theme {
   background-color: #E1C258;
   color: var(--black);
 }
-.hover-bg-theme:hover{
+.hover-bg-theme:hover {
   background: linear-gradient(90deg, #746430, #CFBC8D, #766532);
-  color: var(--black); ;
+  color: var(--black);
 }
-.bg-light{
+.bg-light {
   background: var(--primary-400);
 }
-.text-secondary{
+.text-secondary {
   color: var(--secondary);
 }
-input[type="number"]::-webkit-inner-spin-button{
+input[type="number"]::-webkit-inner-spin-button {
   appearance: none;
 }
