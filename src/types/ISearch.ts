@@ -38,6 +38,7 @@ export interface UserData {
     location: string;
     dob: string; // ISO date string
     followerCount: number;
+    latestCallId: number |null 
   }
   export type TalentCategory = 
   | "Musician (solo)"
