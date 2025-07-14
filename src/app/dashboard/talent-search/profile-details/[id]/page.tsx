@@ -277,8 +277,9 @@ export default function ProfileDetails({ params }: { params: Params }) {
         </div>
       </div>
       <div className="my-8">
+        <h3 className="text-lg font-semibold mb-2">Showcase Tape</h3>
         <Image
-          src="/jpg/player.jpg"
+          src="/png/player.png"
           alt="player"
           width={1050}
           height={1050}
