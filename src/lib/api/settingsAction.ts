@@ -11,6 +11,8 @@ export const fetchCoWorkers = async (): Promise<ICoWorkerResponse[] | null> => {
       throw new Error("Invalid co-workers data received.");
     }
 
+    console.log("coworkers", response)
+
     return response.data; // ✅ This should be pure JSON (no response object, no metadata)
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {
@@ -30,7 +32,7 @@ export const fetchDashboardCounts = async (): Promise<IDashboardCountsResponse |
     if (!response.data || typeof response.data !== "object") {
       throw new Error("Invalid dashboard counts data received.");
     }
-
+console.log("res", response)
     return response.data; // ✅ Expected to be pure JSON without metadata
   } catch (error: unknown) {
     if (axios.isAxiosError(error)) {

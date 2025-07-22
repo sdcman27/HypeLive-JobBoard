@@ -2,6 +2,7 @@
 // import { InstagramIcon, LinkedInIcon, SpotifyIcon, TwitterIcon } from "@/app/assets/icons/icons";
 import CustomInput from "@/components/custom-input/custom-input";
 import CustomTextArea from "@/components/custom-textarea/custom-textarea";
+import ShowcaseTape from "@/components/hls/hls";
 import { useAuditionsDetails } from "@/lib/hooks/useAuditions";
 import Image from "next/image";
 import Link from "next/link";
@@ -15,6 +16,7 @@ export default function ViewAuditions() {
 
   const auditionId = params?.id as string;
   const { data, isError, isLoading } = useAuditionsDetails(auditionId);
+
   if (isLoading) {
     return <div className="mt-6">Loading audition details...</div>;
   }
@@ -221,18 +223,19 @@ export default function ViewAuditions() {
             />
           </div>
         </div>
-        <div className="my-8">
-          <h3 className="text-lg font-semibold mb-2">Last Recorded Audition</h3>
-
-          <Image
+        {/* <Image
             src="/png/player.png"
             alt="player"
             width={1050}
             height={1050}
             priority
             className="w-full"
-          />
-        </div>
+          /> */}
+        <ShowcaseTape
+          videoUrl={data?.audition?.videoUrl || ""}
+          thumbnail={data?.audition?.thumbnail || ""}
+          title={"Last Recorded Audition"}
+        />
       </div>
     </>
   );

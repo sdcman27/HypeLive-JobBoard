@@ -34,6 +34,7 @@ export interface UserData {
   gender: string | "",
     category: string;
     thumbnail: string | null;
+    videoUrl: string | null;
     url: string | null;
     location: string;
     dob: string; // ISO date string

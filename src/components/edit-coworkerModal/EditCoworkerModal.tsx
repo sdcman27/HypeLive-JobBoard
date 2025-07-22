@@ -114,7 +114,7 @@ const EditCoworkerModal: React.FC<Props> = ({ isOpen, onClose, coworker }) => {
             value={status}
             onChange={(e) => setStatus(e.target.value as CoworkerStatus)}
           >
-            <option value="pending">Pending</option>
+            <option value="pending">Active</option>
             <option value="accepted">Accepted</option>
             <option value="rejected">Rejected</option>
           </select>
