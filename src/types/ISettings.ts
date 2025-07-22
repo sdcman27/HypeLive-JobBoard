@@ -16,6 +16,7 @@ export interface IDashboardCountsResponse {
   numberJobsApplied: number;
   numberOfJobInterviews: number;
   numberOfOpenJobs: number;
+  inviteCode: number | null
 }
 export interface IAddCoWorkerResponse {
   id: string;

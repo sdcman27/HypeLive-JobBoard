@@ -9,6 +9,7 @@ import UserCardSkeleton from "@/components/skeleton/user-card/user-card";
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import ShowcaseTape from "@/components/hls/hls";
 
 type Params = Promise<{ id: string }>;
 export default function ProfileDetails({ params }: { params: Params }) {
@@ -276,18 +277,13 @@ export default function ProfileDetails({ params }: { params: Params }) {
           </div>
         </div>
       </div>
-      <div className="my-8">
-        <h3 className="text-lg font-semibold mb-2">Showcase Tape</h3>
-        <Image
-          src="/png/player.png"
-          alt="player"
-          width={1050}
-          height={1050}
-          priority
-          className="w-full"
-        />
-        {/* <video src={data?.url ?? ""}></video> */}
-      </div>
+
+      {/* <ShowcaseTape videoUrl={data?.videoUrl || ""} /> */}
+      <ShowcaseTape
+        videoUrl={data?.videoUrl || ""}
+        thumbnail={data?.thumbnail || ""}
+        title="Showcase Tape"
+      />
     </>
   );
 }

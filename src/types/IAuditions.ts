@@ -40,6 +40,10 @@ export interface IAuditionsList {
       linkedin: string | null;
       twitter: string | null;
       fullName: string | null;
+      recordingKey:string | null
+      videoUrl: string | null;
+      thumbnail: string | null;
     };
+    token: string;
   }
   

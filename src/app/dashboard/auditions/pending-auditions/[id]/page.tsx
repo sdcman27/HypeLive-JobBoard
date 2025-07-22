@@ -21,7 +21,7 @@ export default function StartAuditions() {
   const [auditionsDate, setAuditionsDate] = React.useState<string | null>("");
 
   const { mutate: updateAudition, isPending } = useUpdateAudition();
-  console.log(data, "data");
+  console.log("data", data);
 
   React.useEffect(() => {
     if (data?.audition?.hired !== undefined) {
